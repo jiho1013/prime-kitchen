@@ -1090,7 +1090,7 @@ var w0=document.getElementById('jsWarn');if(w0)w0.style.display='none';
 
 /* ===== 설정 ===== */
 function HMAX(){try{return (STG&&STG.hp)||3;}catch(e){return 3;}}
-const BOSS_SPD=34, HEARTS=3, BOSS_NUMS=[378,420,630,700,1050], STACK_N=3, THROW_R=560, STAR_T=40;   // 스테이지 3 설정 (STACK_N: 탄환 1개에 필요한 소수 스택)
+const BOSS_SPD=34, HEARTS=3, BOSS_NUMS=[756,840,1260,1400], STACK_N=3, THROW_R=560, STAR_T=40;   // 스테이지 3 설정 (STACK_N: 탄환 1개에 필요한 소수 스택)
 const T_GAME=150, WW=2480, WH=1910, CUT=10, MAXC=5, MAXK=6, MISS=5, CLEAR=20, SPP=12, ROSE0=3, REACH0=64, SPEED0=285, FLEE=175,
       N_WILD=20, BLAST_R=360, WISE_T=15, ITEM_MAX=3, ITEM_TTL=28, GOLD_P=.14, GOLD_T=5, BOSS_N=99999, BOSS_T=8, BOSS_B=30, PERF=10, ONE=10;
 const COMBO_T=9, COMBO_N=5, COMBO_SEC=3;   // 콤보 유지 시간(초, 계산 중엔 멈춤) · 보상 간격 · 시간 보상(초)
@@ -1128,7 +1128,7 @@ const STAGES=[null,
   ]},
  {n:3,name:'바게트 대왕',ic:'🥖',rooms:['kit','fri','fur','wash'],doors:['kitE','friW','furE','washW','kitS','friS','furN','washN'],time:210,nw:20,cap:150,pool:null,hearts:true,boss:true,
   story:'<b>주방장</b> “견습 졸업 시험이다! 저 바게트는 바싹 말라서 <b>칼이 안 들어간다!</b> 재료를 <b>소수 탄환</b>으로 만들어 던져라, 신입!”',
-  sub:'<b>3:30</b> 안에, <b>하트 3개</b>를 지키며 대왕의 숫자를 <b>1</b>로 만들면 클리어!',
+  sub:'<b>3:30</b> 안에, <b>하트 3개</b>를 지키며 대왕의 숫자에 <b>소수 하나</b>만 남으면 클리어!',
   note:'<span class="st-pill bad">✕ 안 나눠지는 탄환을 던지면 ♥ −1</span><span class="st-pill good">⭐ 레벨업하면 능력 선택 · 🎁 맵에 떨어진 아이템 주워 쓰기</span>',
   intro:'칼이 안 들어가는 바게트 대왕이다! 재료를 소수로 쪼개 탄환을 만들어라!',
   clear:'그 딱딱한 대왕을 소인수분해로 쓰러뜨리다니, 제법인데! 견습은 졸업이다!'}
@@ -2231,12 +2231,11 @@ function hitBoss(p){
   B.el.classList.add('sh'); setTimeout(()=>B.el.classList.remove('sh'),320);
   if(B.v%p===0){
     const nv=B.v/p;
-    floaty(B.x,B.y-B.r-10,'÷'+p+'  '+B.v+' → '+nv,'crit');
     crumbs(B,10); setBoss(nv);
-    if(nv===1){                                                                  // 완전히 소인수분해 = 클리어
+    if(isPrime(nv)){                                                             // 소수 하나만 남으면 더 쪼갤 수 없으니 클리어
       recAdd(B.g.v0);
       S.win=true; S.winT=2.2; B.el.classList.add('plate'); crumbs(B,24);
-      toast('🥖 바게트 대왕 격파! STAGE CLEAR!','ok');
+      toast('🥖 소수 '+nv+'만 남았다! 바게트 대왕 격파!','ok');
       setTimeout(()=>remove(B),520);
     }else toast('명중! 대왕이 '+nv+'(으)로 작아졌어요','ok');
   }else{
