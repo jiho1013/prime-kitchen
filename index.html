@@ -581,7 +581,7 @@ kbd{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;pad
 .sttabs .tab.on{background:var(--sun)}
 .sttabs .wal{background:#fff;border:3px solid var(--navy);border-radius:999px;padding:4px 14px;font-weight:900;font-size:15px}
 #shopPane{display:none}
-#stBox.shopmode>*:not(.sttabs):not(#shopPane){display:none}
+#stBox.shopmode>*:not(.sttabs):not(#shopPane):not(.fsb):not(#howBtn){display:none}
 #stBox.shopmode #shopPane{display:block}
 #shopList{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:12px}
 .sc{display:flex;flex-direction:column;align-items:center;gap:6px;width:210px;padding:14px;border:4px solid var(--navy);border-radius:16px;background:#fff;box-shadow:0 4px 0 var(--navy)}
@@ -844,6 +844,13 @@ kbd{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;pad
 @media (min-width:821px) and (max-height:730px){#ctrl{gap:3px}#ctrl,#side-l #ctrl kbd{font-size:15px}#side-l #ctrl kbd{min-width:88px;padding:1px 7px 2px}}
 @media (max-width:820px){#ctrl{flex-direction:row;justify-content:center;gap:18px}#ctrl,#side-l #ctrl kbd{font-size:14px}#side-l #ctrl kbd{min-width:0;padding:1px 8px 2px}}
 @media (max-width:560px){.pk{padding-left:62px}.pk .hk{top:50%;transform:translateY(-50%)}.pk .pic{margin-top:0}}
+/* ===== 성능: 방(바닥·가구)은 한 장으로 두고, 움직이는 것만 따로 그림 ===== */
+#rooms{will-change:transform}
+.cr,#chef,#reach,#fxs{will-change:transform}
+.cr.off{display:none}
+.cr.mv .f1,.cr.mv .f2,.cr.bmv .f1,.cr.bmv .f2{animation:none}
+#rooms .pp svg,#rooms .rfx{animation:none}
+#side-l,#side-r,#qbar,#bar{contain:layout style}
 /* ===== 나의 주방 기록 (엔딩까지 걸린 시간 · 합성수 도감) ===== */
 #rec{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;background:#1c120c;overflow:hidden;font-family:"PrimeRound","Jua","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-weight:400}
 #rec.show{display:flex}
@@ -886,20 +893,190 @@ kbd{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;pad
   #recGo{position:absolute;right:14px;bottom:8px;font-size:17px;padding:4px 14px 6px}.recMain{margin-bottom:38px}
 }
 @media (prefers-reduced-motion:reduce){#recBox{animation:none}}
-@font-face{font-family:"PrimeRound";font-weight:400;font-display:swap;unicode-range:U+B529;src:url(data:font/woff2;base64,d09GMgABAAAAAAL8AA0AAAAABRAAAAKtAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGyAcEAZgADQRCAqDCIJeATYCJAMICwYABCAFgjIHIBv9A1GUrMksyM8E87TQf+2ICnFRTqC/4wHe7t/OnTvvB9AEoDq5Y5eUgDqh9O525NTctsj/0dQjHiprZDxU4kbd1/86c7yLVY1i7RDCfS//a3Hm/2ZaFliBTCvQT5rI2LYwiqPFPQ8woQTH9LHuDmxsotNtwg7nEUMKS326AgEFVVZV6NVn0Cj5pfA/QEBBhRUFpLFmOCBHsisZh4HywhQtFgAaYPQYnGXuXqo/Mmb/56+4wPcIEM4mT5BJABz90qIAeipDGg9cqv8/Yw14L0B7+J9iIAEp4H3JU4AUO/QDzVygg97/PyTf75PiH58PwL/fayBeCIFkUxRVElCUgjDFcwAwXmMN2s5DkmXpdAchXQ/Li/ACkmoe2AySWVFQNSLKGrRHSFCUgNDBu8igTduIpiXocW5anEVFIzBEx+sP4M95SfGryxcScju1xiXYznF+hmF97Uy8UY+fJgtyhANPDo2asuOu7VsWKdGy7eGbU6qmJd9MuPxS/UPBJFTo1rhMydq5Yxv3zKlZIAk3YvGSLVvvbfxjyzqxyrSz0+7GImePLtp0Kt/ZU3kl7inxtyrDzx99R4m/Tg+39MyVLlFwdIMiBfM36PJ8/T28PjIpF5e2LRH790xq1uye1P9cotjn+t2jDenVNwUCgh5Ty2zfL1us06/5K8Xv4NnlnqPg49M/fjDijDgTeRIQ+HHju3eoDEH8QZI80yf5SVUBSfhXPhBEWz4TRCEtgBFkeJBnBJ4oahweNTIHT5V1CM+p6Mzv5ynrvp6WWma9Feaba55VMi0001w7mVHmmS3Tw2CZAUbrLjPMCkstMNtMq2S6W22VeZZaYaUBVptuhNnmWm2R6VZorolmmmmuo9EGGmuIjrVpjSnfgzJ3jNnz8+dbaolsptwBauxEwfX/WgA=) format("woff2")}
+@font-face{font-family:"PrimeRound";font-weight:400;font-display:swap;unicode-range:U+AC20,U+AD34,U+AE61,U+AFC0,U+B048,U+B20C,U+B4EF,U+B529,U+B5BB,U+B77D,U+B840,U+B9E1,U+C12F,U+C234,U+C545,U+C574,U+C5B8,U+C5C4,U+CCAD,U+CD95,U+CFE0,U+D0C1,U+D2F1;src:url(data:font/woff2;base64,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) format("woff2")}
+/* ===== v11: 학생 의견 반영 (전체보기·멈춤·나가기 버튼, 원샷 예시, 레벨업 키) ===== */
+#tools{flex:none;display:flex;gap:7px}
+#tools button,.fsb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:76px;padding:4px 7px 5px;border-radius:16px;box-shadow:0 4px 0 var(--navy);font:400 16px/1.15 "PrimeRound","Jua",system-ui,sans-serif;white-space:nowrap;background:#fff}
+#tools svg,.fsb svg{width:28px;height:28px;fill:none;stroke:var(--navy);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#tools #exitBtn{background:#ffd9d4}
+.fsb .fi,.fs .fsb .fo{display:none}.fs .fsb .fi{display:inline}
+#tools button:focus-visible,.fsb:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.fsb.wide{position:absolute;flex-direction:row;gap:7px;padding:7px 14px;font-size:18px;border-radius:14px}
+.fsb.wide svg{width:22px;height:22px}
+.fsb kbd{font:inherit;font-size:15px;background:var(--navy);color:var(--sun);border:0;border-radius:6px;padding:1px 8px 2px}
+#title>.fsb{right:16px;top:14px}
+#stBox{position:relative}#stBox>.fsb{right:16px;top:16px}
+.exe{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+.exe i{font-style:normal;min-width:1.45em;padding:0 .22em;text-align:center;line-height:1.35;background:#fff;border:3px solid var(--navy);border-radius:9px}
+.exe u{text-decoration:none;font-size:.8em}
+.exs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 12px;margin:7px 0 3px;font-size:25px;line-height:1.2}
+.exn{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:14px;background:rgba(255,255,255,.55)}
+.exn em{font-style:normal}.exn s{text-decoration:none;font-size:20px;color:#c0392b}
+.exn.ok{background:#d8f5e5}.exn.ok s{color:#12693f}
+.qex{display:inline-block;margin-left:14px;font-size:20px;white-space:nowrap}
+.qex .exe i{border-width:2px;border-radius:7px;line-height:1.15}
+#acts #plusBtn.hot{background:var(--sun);box-shadow:0 3px 0 var(--navy),0 0 0 4px #fff}
+#lvK{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px;margin:6px 0 0;font:400 19px/1.3 "PrimeRound","Jua",system-ui,sans-serif}
+#lvK kbd{color:var(--navy);min-width:30px;padding:0 7px 1px;text-align:center;font:inherit;background:#fff;border:2px solid var(--navy);border-bottom-width:5px;border-radius:8px}
+.pk .hk,#rrBtn .hk{display:inline-flex;align-items:baseline;justify-content:center;gap:3px;background:#fff;color:var(--navy);border:3px solid var(--navy);border-bottom-width:6px}
+.pk .hk small,#rrBtn .hk small{display:inline;margin:0;opacity:1;font:400 17px/1 "PrimeRound","Jua",system-ui,sans-serif}
+#qbar .bt .dn{white-space:nowrap}
+#qbar .qc.dg{padding:4px 9px}
+@media (max-width:1330px){#qbar:has(.dn){gap:6px}#qbar:has(.dn) .bt{padding-left:7px;padding-right:7px}#qbar .bt .dn{font-size:19px;letter-spacing:-.4px}#qbar .qc.dg{padding:4px 5px;font-size:14px}}
+#qban.ex b{font-size:clamp(22px,2.4vw,32px);line-height:1.1}#qban.ex{padding-bottom:7px}#qban.ex .exs{margin:5px 0 1px}
+.cr.dboss .nm{stroke-width:4px}
+@media (max-width:1100px){#tools button{min-width:62px;font-size:14px;padding:4px 4px 5px}#coinBox{flex:1.2}.qex{margin-left:8px;font-size:17px}}
+@media (max-width:820px){
+  header{flex-wrap:wrap}#tools{order:-1;flex:1 1 100%;gap:6px}#tools button{flex:1;flex-direction:row;gap:6px;min-width:0;padding:3px 6px;border-radius:12px}#tools svg{width:18px;height:18px}
+  .fsb.wide kbd,#stBox>.fsb span{display:none}#stBox>.fsb{min-width:0;padding:5px 8px;right:10px;top:10px}
+  .exs{font-size:19px;gap:5px}.exn s{font-size:16px}.exn{padding:2px 8px}.qex{display:block;margin:2px 0 0;font-size:15px}
+}
+/* ===== v12: 두 번째 반 의견 (안내, 스크롤 없는 시작 화면, 상점 강조, 미니맵 이름, 6단계 카운트다운) ===== */
+#mini{width:168px;height:132px}
+#dcount{position:absolute;left:50%;top:58px;transform:translateX(-50%);z-index:10;display:none;align-items:baseline;gap:4px;padding:4px 24px 7px;white-space:nowrap;pointer-events:none;color:#fff;background:#b8323f;border:5px solid var(--navy);border-radius:20px;box-shadow:0 6px 0 var(--navy);font:400 30px/1.1 "PrimeRound","Jua",system-ui,sans-serif}
+#dcount.show{display:flex}#dcount b{font-weight:400;font-size:54px;line-height:1;color:#ffd96b;min-width:.7em;text-align:center}
+#dcount.hot{background:#e02f2f;box-shadow:0 6px 0 var(--navy),0 0 0 6px #ffd23f}
+#stBox{padding:14px 20px;overflow-x:hidden}
+#stBox h2{font-size:30px;margin:0 0 2px}
+#stBox .stsel{padding:14px 6px 9px}
+#stBox .st-story{margin-bottom:8px}#stBox .st-sub{margin-bottom:12px}
+#stBox .tut,#stBox .tut.two{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 16px;max-width:940px;margin:0 auto 10px}
+#stBox .tc{display:grid;grid-template-columns:138px 1fr;grid-template-rows:auto auto auto;gap:3px 12px;align-items:center;justify-items:center;padding:7px 10px 7px 12px}
+#stBox .tut.two .tc:nth-child(n+3){display:none}
+#stBox .tc .tv{grid-row:1/4;width:138px;height:94px;justify-content:flex-start}
+#stBox .tc .scn{transform:scale(.61);transform-origin:0 0}
+#stBox .tkr,#stBox .pcs{min-height:0;gap:10px}#stBox .kl{flex-direction:row;gap:5px}#stBox .kwasd{transform:none;grid-template-columns:repeat(3,22px)}
+#stBox .kc{min-width:24px;height:23px;border-width:2px;box-shadow:0 2px 0 var(--navy);font-size:12px}#stBox .kc.wide{min-width:52px!important}#stBox .kwasd .kc{width:22px;height:20px}
+#stBox .st-note{margin-bottom:8px}
+#stBox>.row{position:static;padding:2px 0 6px;background:none}
+#stBox #startBtn{font-size:22px;padding:9px 44px}
+#stBox .sttabs{position:sticky;top:-14px;z-index:6;margin-bottom:8px}
+#stBox .sttabs .tab{font:400 19px/1.2 "PrimeRound","Jua",system-ui,sans-serif;padding:8px 22px;position:relative}
+#stBox .sttabs .tab.shop:not(.on){background:#ff9f1c;color:var(--navy)}
+#stBox .sttabs .tab.shop{margin-left:5px}
+#shopNew{position:absolute;right:-8px;top:-13px;padding:1px 9px 2px;font:400 14px/1.2 "PrimeRound","Jua",system-ui,sans-serif;color:#fff;background:#d8342f;border:2px solid var(--navy);border-radius:999px;white-space:nowrap}
+#howBtn{position:absolute;left:16px;top:16px;z-index:7;padding:7px 14px;font:400 18px/1.2 "PrimeRound","Jua",system-ui,sans-serif;border-radius:14px;background:#fff}
+#howBtn b{display:inline-grid;place-items:center;width:24px;height:24px;font-weight:400;color:var(--sun);background:var(--navy);border-radius:50%}
+#stBox>.fsb{z-index:7}
+#endShop{background:#ff9f1c}
+#guide{z-index:40}
+#guide .box{max-width:760px;padding:18px 24px 20px;text-align:center;font-family:"PrimeRound","Jua",system-ui,sans-serif;font-weight:400}
+.gtop{display:flex;align-items:center;justify-content:center;gap:12px}.gtop .chefpic{width:62px;height:66px}
+#guide h2{margin:0;font:400 34px/1.2 "PrimeRound","Jua",system-ui,sans-serif}
+#gdV{display:flex;align-items:center;justify-content:center;min-height:186px;margin:10px 0 8px}
+#gdV .tv{width:auto;padding:0 60px}#gdV .scn{zoom:1.12}
+#gdP{margin:0 0 14px;font-size:21px;line-height:1.6;word-break:keep-all;min-height:3.2em}#gdP b{font-weight:400;color:#c0392b}
+#gdP kbd{color:var(--navy);font:inherit;font-size:19px;background:#fff;border:2px solid var(--navy);border-bottom-width:4px;border-radius:8px;padding:0 9px 1px}
+.gnav{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px}.gnav button{font:400 20px/1.2 "PrimeRound","Jua",system-ui,sans-serif;padding:9px 20px 10px}
+#gdSkip{background:transparent;border-color:transparent;box-shadow:none;padding-inline:8px}#gdNext{min-width:124px}
+#gdDots{display:flex;gap:8px;justify-content:center}#gdDots i{width:13px;height:13px;border:3px solid var(--navy);border-radius:50%;background:#fff}#gdDots i.on{background:var(--org)}
+.gq{width:min(100%,620px)}.gq .qbig{text-align:left}
+.gst{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:20px;font-size:25px}.gst i{display:grid;place-items:center;width:42px;height:42px;font-style:normal;font-size:22px;background:#fff;border:3px solid var(--navy);border-radius:50%}.gst i.ok{background:var(--sea);color:#fff}.gst u,.gshop u{text-decoration:none;color:var(--org)}.gst b{font-weight:400}
+#gdV .gfac{align-items:center;gap:9px;padding:46px 40px}.gfac .eqn{font-size:54px;color:#ff9a9a}.gfac .eqs{font-size:30px;color:#fff}.gfac .eqb{min-width:58px;height:58px;font-size:34px;border-style:solid;background:#c9f5df;border-color:#00a152;color:#05643a}.gfac em{font-style:normal;font-size:28px;color:#ffd96b;margin-left:10px}
+.gshop{display:flex;align-items:center;justify-content:center;gap:16px;font-size:25px}.gco{font-size:62px}.gtab{padding:10px 24px;background:#ff9f1c;border:5px solid var(--navy);border-radius:999px}.gup{padding:10px 20px;text-align:left;font-size:21px;line-height:1.6;background:#fff;border:3px solid var(--navy);border-radius:16px}
+@media (max-width:820px){#mini{width:132px;height:104px}#dcount{top:140px;font-size:22px}#dcount b{font-size:38px}}
+@media (max-width:700px){#stBox .tut,#stBox .tut.two{grid-template-columns:1fr}#howBtn span{display:none}#howBtn{padding:6px 9px;left:10px;top:10px}#stBox .sttabs{margin-top:42px}.gshop{flex-direction:column;gap:4px}.gshop u{transform:rotate(90deg)}#gdP{font-size:17px}#guide h2{font-size:25px}.gst{gap:4px;font-size:18px}.gst i{width:30px;height:30px;font-size:16px}#gdV .tv{padding:0 10px}.gnav button{font-size:16px;padding:8px 10px}#gdNext{min-width:0}}
+@media (max-height:560px){#gdV{min-height:150px;margin:4px 0}#gdV .scn{zoom:.95}.gtop .chefpic{display:none}#gdP{font-size:18px;margin-bottom:8px}#guide .box{padding:10px 20px}}
+/* ===== v13: 스테이지 표시, 별, 두꺼운 의뢰 바, 탭 정렬 ===== */
+#qbar .qpg,.gq .qpg{height:20px;margin-top:5px;border-width:3px;border-radius:11px}
+#qbar .qpg i,.gq .qpg i{background:linear-gradient(#4fdccf,#1fae9f);border-radius:0 7px 7px 0}
+.qtr{display:flex;align-items:center;min-width:0}.qtr .qtt{flex:none}
+.qtr .qex{margin-left:52px;padding:2px 14px 2px 4px;display:inline-flex;align-items:center;gap:6px;font-size:18px;background:rgba(255,255,255,.72);border-radius:999px}
+.qex em{font-style:normal;font-size:15px;color:#fff;background:var(--navy);border-radius:999px;padding:2px 10px}
+#stBox .sttabs .tab{display:inline-flex;align-items:center;gap:7px;line-height:1;padding:0 22px;height:40px}
+.sttabs .tab i{font-style:normal;line-height:1}.sttabs .tab>span,#shopNew span,.fsb.wide span,#howBtn>span{position:relative;top:.13em;line-height:1}
+#shopNew{position:static;display:inline-flex;align-items:center;height:25px;padding:0 10px;margin-right:-10px;font-size:15px;line-height:1}
+#stgCard{flex:none;display:flex;align-items:center;gap:9px;padding:5px 15px 5px 12px;background:var(--navy);color:#fff;font-family:"PrimeRound","Jua",system-ui,sans-serif;font-weight:400}
+#stgCard b{font:400 46px/1 "PrimePunch","PrimeRound",system-ui,sans-serif;color:var(--sun);min-width:.62em;text-align:center}
+#stgCard small{font:400 18px/1.15 "PrimeRound","Jua",system-ui,sans-serif;opacity:1;color:var(--sun)}#stgCard span{display:block;font-size:17px;line-height:1.2;white-space:nowrap}
+#coinBox{flex:1.15;padding:6px 12px;gap:8px}
+#stBox .stsel{padding-top:40px}
+.stsel .ss .sst{position:absolute;left:50%;top:-25px;transform:translateX(-50%);display:flex;gap:1px;font:400 20px/1 system-ui,sans-serif;pointer-events:none}
+.stsel .ss.boss .sst{top:-37px}
+.sst u{text-decoration:none;color:#d8cdb2}.sst u.on{color:#ffb300;-webkit-text-stroke:4px var(--navy);paint-order:stroke fill}
+@media (min-width:821px) and (max-height:680px){#side-l #say .sayh{display:none}#qbar .qpg{height:16px;margin-top:3px}}
+@media (max-width:1100px){.qtr .qex{margin-left:26px;font-size:16px}#stgCard{padding:5px 11px 5px 9px;gap:6px}#stgCard b{font-size:38px}#stgCard span{font-size:15px}}
+@media (max-width:820px){.qtr{flex-wrap:wrap;gap:2px 0}.qtr .qex{margin-left:0;font-size:14px}#qbar .qpg{height:15px}#stgCard span{display:none}}
+/* ===== v14: 터치 조작 모드 (html.tm) ===== */
+#pad,#joy,.tonly{display:none}
+html.tm .konly{display:none!important}html.tm .tonly{display:inline}html.tm .kl.tonly{display:flex}#lvK .konly{display:contents}
+.ctl{display:flex;align-items:center;justify-content:center;gap:9px;font:400 18px/1.2 "PrimeRound","Jua",system-ui,sans-serif}
+.ctlsw{display:inline-flex;padding:3px;background:var(--navy);border-radius:999px}
+.ctlsw button{border:0;box-shadow:none;background:transparent;color:#cfe8f2;border-radius:999px;font:400 17px/1 "PrimeRound","Jua",system-ui,sans-serif;padding:0 15px;height:36px;white-space:nowrap}
+.ctlsw button.on{background:var(--sun);color:var(--navy)}.ctlsw button span{position:relative;top:.1em}
+#stBox .strow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}#stBox .strow .ctl{justify-self:start}
+#pzC{margin:14px 0 2px}
+#ctlModal{z-index:41}#ctlModal .box{max-width:640px;text-align:center;font-family:"PrimeRound","Jua",system-ui,sans-serif;font-weight:400}
+#ctlModal h2{font:400 34px/1.2 "PrimeRound","Jua",system-ui,sans-serif;margin:2px 0 14px}#ctlModal p{font-size:18px;line-height:1.55;margin:16px 0 2px;word-break:keep-all}#ctlModal p b{font-weight:400;color:#c0392b}
+.ctlc{display:grid;grid-template-columns:1fr 1fr;gap:16px}.ctlc button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:18px 10px;border-width:4px;border-radius:20px;background:#fff;font-family:inherit;font-weight:400}
+.ctlc i{font-style:normal;font-size:52px;line-height:1.1}.ctlc b{font-weight:400;font-size:29px}.ctlc small{opacity:.85;font:400 16px/1.3 "PrimeRound","Jua",system-ui,sans-serif;margin:0}.ctlc button:last-child{background:#fff1b8}
+.gpad{display:flex;justify-content:center;gap:90px;font-size:21px}.gpad span{display:flex;flex-direction:column;align-items:center;gap:9px}
+.gpad i{display:grid;place-items:center;width:124px;height:124px;border:5px solid var(--navy);border-radius:50%;font-style:normal;background:#dfeef4}.gjoy b{width:58px;height:58px;border-radius:50%;background:var(--sun);border:5px solid var(--navy);transform:translate(20px,-14px)}.gpad .gkn{background:var(--coral);color:#fff;font-size:33px}
+
+html.tm #side-r,html.tm #ctrl,html.tm #side-l h3,html.tm #side-l .itb kbd,html.tm .pk .hk,html.tm #rrBtn .hk{display:none}html.tm #acts{display:none!important}
+html.tm .pk .pic{margin-top:0}
+html.tm .cr input.cur{border-color:var(--coral);box-shadow:0 0 0 4px #ffd23f}
+html.tm #items{flex-direction:row;gap:5px}
+html.tm #side-l .itb{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:1px;padding:4px 1px 5px;text-align:center}
+html.tm #items .itb .iic svg{width:34px;height:34px}
+html.tm .itb .itx{flex:none;font-size:13px;line-height:1.15;letter-spacing:-.5px}html.tm .itb .itx b{display:block;margin:0;font-size:21px}
+html.tm #joy{display:block;flex:none;position:relative;align-self:center;width:clamp(112px,23vh,176px);height:clamp(112px,23vh,176px);margin:2px 0;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.3),rgba(255,255,255,.1));border:4px solid rgba(255,255,255,.75);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#joyK{position:absolute;left:28%;top:28%;width:44%;height:44%;border-radius:50%;background:var(--sun);border:4px solid var(--navy);box-shadow:0 4px 0 rgba(0,0,0,.4);pointer-events:none}
+#joy.dn #joyK{background:#ffb52e}
+#joy .ja{position:absolute;inset:0;pointer-events:none}
+#joy .ja{background:conic-gradient(from 135deg at 50% 9%,rgba(255,255,255,.85) 0 90deg,transparent 0) 50% 5%/16px 9px no-repeat,conic-gradient(from -45deg at 50% 91%,rgba(255,255,255,.85) 0 90deg,transparent 0) 50% 95%/16px 9px no-repeat,conic-gradient(from 45deg at 9% 50%,rgba(255,255,255,.85) 0 90deg,transparent 0) 5% 50%/9px 16px no-repeat,conic-gradient(from 225deg at 91% 50%,rgba(255,255,255,.85) 0 90deg,transparent 0) 95% 50%/9px 16px no-repeat}
+#side-l.pend #joy{opacity:.35}
+html.tm #pad{display:flex;width:232px;margin:3px 3px 8px;padding:9px;background:var(--cream);border:4px solid var(--navy);border-radius:18px;box-shadow:0 5px 0 var(--navy);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;font-family:"PrimeRound","Jua",system-ui,sans-serif}
+#padCut,#padNum{display:none;flex:1;min-height:0}
+#pad.cut #padCut{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px}
+#padCut p{margin:4px 0 0;font-size:18px;line-height:1.45;text-align:center;word-break:keep-all}#padCut p b{font-weight:400;color:#c0392b}
+#knife{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:min(196px,34vh);height:min(196px,34vh);margin:auto 0 8px;border:6px solid var(--navy);border-radius:50%;background:var(--coral);color:#fff;box-shadow:0 8px 0 var(--navy);font:400 clamp(26px,5vh,38px)/1.1 "PrimeRound","Jua",system-ui,sans-serif;touch-action:none}
+#knife svg{width:44%;height:44%}
+#knife.dn,#knife:active{transform:translateY(5px);box-shadow:0 3px 0 var(--navy)}
+#pad.num #padNum,#pad.dmp #padNum{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(0,84px);align-content:center;gap:8px 7px}
+#pad.dmp #padNum .sub{display:none}
+#padNum button{min-width:0;padding:0;border-radius:14px;background:#fff;font:400 32px/1 "PrimeRound","Jua",system-ui,sans-serif;box-shadow:0 4px 0 var(--navy);touch-action:none}
+#padNum .wd{font-size:20px}#padNum [data-k=del]{background:#ffd9d4}#padNum #padOk{background:var(--sea);color:#fff}#padNum .sub{background:#fff1b8}#padNum [data-k=esc]{background:#e7edf0}
+#padNum .hot{background:var(--sun);box-shadow:0 4px 0 var(--navy),0 0 0 4px var(--coral)}
+#padNum button.dn{transform:translateY(3px);background:var(--sun);color:var(--navy);box-shadow:0 1px 0 var(--navy)}
+@media (min-width:821px) and (max-height:830px){      /* 세로가 짧은 화면: 아이템을 조이스틱 옆에 세로로 두어 주방장 말이 잘리지 않게 */
+  html.tm #side-l{display:grid;grid-template-columns:minmax(0,1fr) 78px;grid-template-rows:minmax(0,1fr) auto;gap:7px 6px}
+  html.tm #side-l #say,html.tm #side-l #hint{grid-column:1/3;max-height:none}
+  html.tm #joy{grid-column:1;grid-row:2;width:min(100%,24vh);height:auto;aspect-ratio:1;margin:0;justify-self:center}
+  html.tm #items{grid-column:2;grid-row:2;flex-direction:column;gap:4px}
+  html.tm #side-l .itb{flex:1 1 0;display:grid;grid-template-columns:auto auto;align-content:center;justify-content:center;align-items:center;gap:0 4px;padding:1px}
+  html.tm .itb .itx{display:contents}html.tm .itb .itx .itn{grid-column:1/3;grid-row:2;font-size:12px;letter-spacing:-.5px}html.tm .itb .itx b{grid-column:2;grid-row:1;font-size:18px}
+  html.tm #items .itb .iic svg{width:25px;height:25px}
+  html.tm #side-l #say .sayh{display:none}
+}
+@media (min-width:821px) and (max-height:680px){html.tm .itb .itx .itn{display:none}html.tm #side-l #say p{font-size:14.5px;line-height:1.24}html.tm #side-l #say{padding:4px 7px}html.tm #side-l{gap:5px}html.tm #joy{width:min(100%,19vh)}}
+@media (min-width:821px) and (max-width:1100px){html.tm #side-l #say p{font-size:15px;line-height:1.25}}
+@media (min-width:821px) and (max-width:1100px){html.tm #pad{width:200px}html.tm #side-l{width:216px}#padNum .wd{font-size:18px}}
+@media (max-height:680px){#padCut p{font-size:15px}#padNum button{font-size:26px}#pad.num #padNum,#pad.dmp #padNum{gap:6px}html.tm #pad{padding:6px}}
+@media (max-width:820px){
+  html.tm #mid{display:grid;grid-template-columns:clamp(150px,30vw,210px) 1fr;grid-template-rows:minmax(0,1fr) auto auto auto;gap:8px}
+  html.tm #side-l{display:contents}html.tm #board{grid-column:1/3;grid-row:1}
+  html.tm #side-l #say,html.tm #side-l #hint{grid-column:1/3;grid-row:2;background:#2f4f46}
+  html.tm #items{grid-column:1/3;grid-row:3}html.tm #items .itb{background:#2f4f46;color:#fff}html.tm #items .itb:not(:disabled){background:#fff6d8;color:var(--navy)}
+  html.tm #joy{grid-column:1;grid-row:4;width:clamp(130px,26vw,190px);height:clamp(130px,26vw,190px);background:#2f4f46;justify-self:center}
+  html.tm #pad{grid-column:2;grid-row:4;width:auto;height:250px;margin:0}#knife{width:170px;height:170px}#padCut p{display:none}#pad.cut #padCut{justify-content:center}
+}
+@media (max-width:760px){#stBox .strow{display:flex;flex-direction:column;gap:8px}#stBox .strow .ctl{align-self:center}.gpad{gap:30px}}
 </style>
 </head>
 <body>
 <div id="app">
   <header>
+    <div class="card" id="stgCard"><b id="stgN">1</b><div><small>단계</small><span id="stgT">첫 출근</span></div></div>
     <div class="card" id="coinBox"><i class="coin"></i><div><small>코인</small><b id="coin" class="bf">0</b></div></div>
     <div class="card stat"><small>남은 시간</small><b id="left" class="bf">150</b></div>
     <div class="card stat" id="cbCard"><small id="cbL">콤보</small><b id="combo" class="bf">0</b><i id="cbG"><u></u></i></div>
     <div class="card stat" id="heartCard"><small>하트</small><b id="hearts" class="bf">♥♥♥</b><b id="stage" hidden>1</b></div>
     <div class="card stat" id="qCard" hidden><small id="qLbl">의뢰</small><b id="qProg" class="bf">0/0</b></div>
+    <div id="tools"><button class="fsb" title="전체보기 (Ctrl+Enter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fo" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fi" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg><span>전체보기</span></button><button id="pauseBtn" title="일시정지 (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>멈춤</span></button><button id="exitBtn" title="스테이지에서 나가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H5v16h8M10 12h10M16 8l4 4-4 4"/></svg><span>나가기</span></button></div>
   </header>
   <div id="dmp"><span>⚔ 소인수 입력</span><input id="dmpIn" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="소인수"><button id="dmpGo">공격!</button></div>
-  <div id="bars"><div id="trow"><div id="tmw"><div id="timebar"><div id="tf"></div></div><span id="tic"></span></div><button id="pauseBtn" title="일시정지 (Esc)">⏸</button></div>
+  <div id="bars"><div id="trow"><div id="tmw"><div id="timebar"><div id="tf"></div></div><span id="tic"></span></div></div>
   <div id="xprow"><b id="lvl" class="bf">Lv.1</b><div id="xpbar"><div id="xf"></div></div><span id="xpt">0 / 110</span></div></div>
   <div id="qbar"></div>
   <div id="mid">
@@ -909,6 +1086,7 @@ kbd{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;pad
     <div id="ctrl"><span><kbd>방향키</kbd>이동</span><span><kbd>스페이스바</kbd>칼질</span></div>
     <h3>아이템</h3>
     <div id="items"></div>
+    <div id="joy" aria-label="이동 조이스틱"><i class="ja"></i><b id="joyK"></b></div>
   </aside>
   <main id="board">
     <div id="world">
@@ -920,14 +1098,19 @@ kbd{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;pad
     </div>
     <div id="rushFx"></div>
     
-    <canvas id="mini" width="132" height="104"></canvas>
+    <canvas id="mini" width="336" height="264"></canvas>
     <div id="toast"></div>
     <div id="qban" role="status" aria-live="polite"></div>
+    <div id="dcount"></div>
     <div id="bar">
       <div id="eq"></div>
       <div id="acts"><button id="plusBtn"><kbd>+</kbd> 칸 늘리기</button><button id="minusBtn"><kbd>−</kbd> 칸 줄이기</button><button id="noBtn"><kbd>Esc</kbd> 취소</button></div>
     </div>
   </main>
+  <aside id="pad" class="side" aria-label="터치 조작">
+    <div id="padCut"><p>재료를 <b>누르면</b> 달려가서 베어요</p><button id="knife"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 44L44 6Q60 18 50 34L28 56Z" fill="#fff" stroke="#1b3a4b" stroke-width="4" stroke-linejoin="round"/><path d="M17 45L46 16" stroke="#b9cbd3" stroke-width="4" stroke-linecap="round"/><path d="M8 42L22 56L14 62Q6 64 3 58Q2 52 8 42Z" fill="#8a5a30" stroke="#1b3a4b" stroke-width="4" stroke-linejoin="round"/></svg><span>칼질</span></button></div>
+    <div id="padNum"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="del" class="wd">지우기</button><button data-k="0">0</button><button data-k="ok" class="wd" id="padOk">확인</button><button data-k="add" class="wd sub">+ 칸</button><button data-k="sub" class="wd sub">− 칸</button><button data-k="esc" class="wd sub">취소</button></div>
+  </aside>
   <aside id="side-r" class="side receipt">
     <div class="rc-h"><b>🧾 손질 영수증</b><small>소인수분해 주방</small></div>
     <div id="log"></div>
@@ -941,6 +1124,7 @@ kbd{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;pad
   <img id="tiArt" alt="">
   <h1 aria-label="소인수분해 주방"><svg viewBox="-1 -219 1665 252" aria-hidden="true"><g stroke-linejoin="round"><path transform="translate(0 16)" d="M110 -124.5Q82.3 -91.2 26.2 -86.7L15.7 -123.4Q46.6 -125.8 65.2 -142.7Q83.8 -159.6 85.4 -199.1H134.7Q136.2 -159.6 154.8 -142.7Q173.4 -125.8 204.4 -123.4L193.9 -86.7Q137.8 -91.2 110 -124.5ZM134.9 -83.8V-47.2H204.4V-7.9H15.7V-47.2H85.2V-83.8ZM374.5 -199.1V-59.2H423.7V-199.1ZM298.5 -196.5Q269.4 -196.5 254.6 -181.2Q239.8 -165.8 239.8 -135.7Q239.8 -105.6 254.6 -90.3Q269.4 -74.9 298.5 -74.9Q327.6 -74.9 342.4 -90.3Q357.2 -105.6 357.2 -135.7Q357.2 -165.8 342.4 -181.2Q327.6 -196.5 298.5 -196.5ZM298.5 -157.2Q308.2 -157.2 308.2 -147.2V-124.2Q308.2 -114.2 298.5 -114.2Q288.8 -114.2 288.8 -124.2V-147.2Q288.8 -157.2 298.5 -157.2ZM245 -64.5V0H424V-39.6H294.3V-64.5ZM553.7 -135.5Q539.6 -120 518.2 -111Q496.9 -101.9 469.9 -99.8L459.4 -136.5Q489.6 -138.6 508.6 -153.5Q527.5 -168.5 529.1 -199.1H578.4Q579.9 -168.5 598.9 -153.5Q617.9 -138.6 648.1 -136.5L637.6 -99.8Q610.6 -101.9 589.2 -111Q567.9 -120 553.7 -135.5ZM459.4 -41.9V-81.2H648.1V-41.9H578.6V0H528.9V-41.9ZM866.6 -197.5V-109.3H688.7V-197.5H737.7V-186H817.7V-197.5ZM817.7 -143.3V-153H737.7V-143.3ZM683.5 -99.3H871.9V-62.9H802.5V-48.5H753.2V-62.9H683.5ZM737.7 -52.9V-38H866.6V-1.3H688.7V-52.9ZM974.4 -180.8V-201.7H930.6V-180.8H907.3V-143.6H997.7V-180.8ZM1101.2 -199.1H1057.2V-120.8H1049.3V-199.1H1005.6V-2.6H1049.3V-81.5H1057.2V0H1101.2ZM952.7 -5.2Q971.8 -5.2 983.4 -17.6Q995.1 -29.9 995.1 -49.8V-95.1Q995.1 -115 983.4 -127.3Q971.8 -139.6 952.7 -139.6Q933.5 -139.6 921.7 -127.5Q909.9 -115.3 909.9 -95.1V-49.8Q909.9 -29.6 921.7 -17.4Q933.5 -5.2 952.7 -5.2ZM952.7 -44.5Q950.6 -44.5 949.1 -46Q947.7 -47.4 947.7 -49.5V-95.6Q947.7 -97.7 949.1 -99.2Q950.6 -100.6 952.7 -100.6Q954.7 -100.6 956.1 -99.2Q957.4 -97.7 957.4 -95.6V-49.5Q957.4 -47.4 956.1 -46Q954.7 -44.5 952.7 -44.5ZM1219.2 -131.3Q1265.4 -134.7 1280.8 -157.2H1224.5V-196.5H1402.6V-157.2H1346.3Q1361.8 -134.7 1407.9 -131.3L1397.4 -94.6Q1370.9 -96.7 1349.5 -105.3Q1328 -114 1313.6 -128.1Q1299.2 -114 1277.7 -105.3Q1256.2 -96.7 1229.7 -94.6ZM1219.2 -39.3V-78.6H1407.9V-39.3H1338.2V0H1288.9V-39.3ZM1627.2 -199.1H1578V-88H1627.2V-124.7H1646.9V-162.7H1627.2ZM1443.3 -196.5V-90.7H1560.2V-196.5H1510.9V-182.4H1492.6V-196.5ZM1492.6 -130V-143.1H1510.9V-130ZM1627.2 -40.3Q1627.2 -57.9 1615.6 -69.3Q1603.9 -80.7 1586.1 -80.7H1490.2Q1472.4 -80.7 1460.7 -69.3Q1449.1 -57.9 1449.1 -40.3Q1449.1 -22.8 1460.7 -11.4Q1472.4 0 1490.2 0H1586.1Q1603.9 0 1615.6 -11.4Q1627.2 -22.8 1627.2 -40.3ZM1573 -45.3Q1575.1 -45.3 1576.6 -43.9Q1578 -42.4 1578 -40.3Q1578 -38.3 1576.6 -36.8Q1575.1 -35.4 1573 -35.4H1503.3Q1501.2 -35.4 1499.8 -36.8Q1498.3 -38.3 1498.3 -40.3Q1498.3 -42.4 1499.8 -43.9Q1501.2 -45.3 1503.3 -45.3Z" fill="#7d1d10" stroke="#7d1d10" stroke-width="34"/><path d="M110 -124.5Q82.3 -91.2 26.2 -86.7L15.7 -123.4Q46.6 -125.8 65.2 -142.7Q83.8 -159.6 85.4 -199.1H134.7Q136.2 -159.6 154.8 -142.7Q173.4 -125.8 204.4 -123.4L193.9 -86.7Q137.8 -91.2 110 -124.5ZM134.9 -83.8V-47.2H204.4V-7.9H15.7V-47.2H85.2V-83.8ZM374.5 -199.1V-59.2H423.7V-199.1ZM298.5 -196.5Q269.4 -196.5 254.6 -181.2Q239.8 -165.8 239.8 -135.7Q239.8 -105.6 254.6 -90.3Q269.4 -74.9 298.5 -74.9Q327.6 -74.9 342.4 -90.3Q357.2 -105.6 357.2 -135.7Q357.2 -165.8 342.4 -181.2Q327.6 -196.5 298.5 -196.5ZM298.5 -157.2Q308.2 -157.2 308.2 -147.2V-124.2Q308.2 -114.2 298.5 -114.2Q288.8 -114.2 288.8 -124.2V-147.2Q288.8 -157.2 298.5 -157.2ZM245 -64.5V0H424V-39.6H294.3V-64.5ZM553.7 -135.5Q539.6 -120 518.2 -111Q496.9 -101.9 469.9 -99.8L459.4 -136.5Q489.6 -138.6 508.6 -153.5Q527.5 -168.5 529.1 -199.1H578.4Q579.9 -168.5 598.9 -153.5Q617.9 -138.6 648.1 -136.5L637.6 -99.8Q610.6 -101.9 589.2 -111Q567.9 -120 553.7 -135.5ZM459.4 -41.9V-81.2H648.1V-41.9H578.6V0H528.9V-41.9ZM866.6 -197.5V-109.3H688.7V-197.5H737.7V-186H817.7V-197.5ZM817.7 -143.3V-153H737.7V-143.3ZM683.5 -99.3H871.9V-62.9H802.5V-48.5H753.2V-62.9H683.5ZM737.7 -52.9V-38H866.6V-1.3H688.7V-52.9ZM974.4 -180.8V-201.7H930.6V-180.8H907.3V-143.6H997.7V-180.8ZM1101.2 -199.1H1057.2V-120.8H1049.3V-199.1H1005.6V-2.6H1049.3V-81.5H1057.2V0H1101.2ZM952.7 -5.2Q971.8 -5.2 983.4 -17.6Q995.1 -29.9 995.1 -49.8V-95.1Q995.1 -115 983.4 -127.3Q971.8 -139.6 952.7 -139.6Q933.5 -139.6 921.7 -127.5Q909.9 -115.3 909.9 -95.1V-49.8Q909.9 -29.6 921.7 -17.4Q933.5 -5.2 952.7 -5.2ZM952.7 -44.5Q950.6 -44.5 949.1 -46Q947.7 -47.4 947.7 -49.5V-95.6Q947.7 -97.7 949.1 -99.2Q950.6 -100.6 952.7 -100.6Q954.7 -100.6 956.1 -99.2Q957.4 -97.7 957.4 -95.6V-49.5Q957.4 -47.4 956.1 -46Q954.7 -44.5 952.7 -44.5ZM1219.2 -131.3Q1265.4 -134.7 1280.8 -157.2H1224.5V-196.5H1402.6V-157.2H1346.3Q1361.8 -134.7 1407.9 -131.3L1397.4 -94.6Q1370.9 -96.7 1349.5 -105.3Q1328 -114 1313.6 -128.1Q1299.2 -114 1277.7 -105.3Q1256.2 -96.7 1229.7 -94.6ZM1219.2 -39.3V-78.6H1407.9V-39.3H1338.2V0H1288.9V-39.3ZM1627.2 -199.1H1578V-88H1627.2V-124.7H1646.9V-162.7H1627.2ZM1443.3 -196.5V-90.7H1560.2V-196.5H1510.9V-182.4H1492.6V-196.5ZM1492.6 -130V-143.1H1510.9V-130ZM1627.2 -40.3Q1627.2 -57.9 1615.6 -69.3Q1603.9 -80.7 1586.1 -80.7H1490.2Q1472.4 -80.7 1460.7 -69.3Q1449.1 -57.9 1449.1 -40.3Q1449.1 -22.8 1460.7 -11.4Q1472.4 0 1490.2 0H1586.1Q1603.9 0 1615.6 -11.4Q1627.2 -22.8 1627.2 -40.3ZM1573 -45.3Q1575.1 -45.3 1576.6 -43.9Q1578 -42.4 1578 -40.3Q1578 -38.3 1576.6 -36.8Q1575.1 -35.4 1573 -35.4H1503.3Q1501.2 -35.4 1499.8 -36.8Q1498.3 -38.3 1498.3 -40.3Q1498.3 -42.4 1499.8 -43.9Q1501.2 -45.3 1503.3 -45.3Z" fill="#b8321f" stroke="#b8321f" stroke-width="30"/><path d="M110 -124.5Q82.3 -91.2 26.2 -86.7L15.7 -123.4Q46.6 -125.8 65.2 -142.7Q83.8 -159.6 85.4 -199.1H134.7Q136.2 -159.6 154.8 -142.7Q173.4 -125.8 204.4 -123.4L193.9 -86.7Q137.8 -91.2 110 -124.5ZM134.9 -83.8V-47.2H204.4V-7.9H15.7V-47.2H85.2V-83.8ZM374.5 -199.1V-59.2H423.7V-199.1ZM298.5 -196.5Q269.4 -196.5 254.6 -181.2Q239.8 -165.8 239.8 -135.7Q239.8 -105.6 254.6 -90.3Q269.4 -74.9 298.5 -74.9Q327.6 -74.9 342.4 -90.3Q357.2 -105.6 357.2 -135.7Q357.2 -165.8 342.4 -181.2Q327.6 -196.5 298.5 -196.5ZM298.5 -157.2Q308.2 -157.2 308.2 -147.2V-124.2Q308.2 -114.2 298.5 -114.2Q288.8 -114.2 288.8 -124.2V-147.2Q288.8 -157.2 298.5 -157.2ZM245 -64.5V0H424V-39.6H294.3V-64.5ZM553.7 -135.5Q539.6 -120 518.2 -111Q496.9 -101.9 469.9 -99.8L459.4 -136.5Q489.6 -138.6 508.6 -153.5Q527.5 -168.5 529.1 -199.1H578.4Q579.9 -168.5 598.9 -153.5Q617.9 -138.6 648.1 -136.5L637.6 -99.8Q610.6 -101.9 589.2 -111Q567.9 -120 553.7 -135.5ZM459.4 -41.9V-81.2H648.1V-41.9H578.6V0H528.9V-41.9ZM866.6 -197.5V-109.3H688.7V-197.5H737.7V-186H817.7V-197.5ZM817.7 -143.3V-153H737.7V-143.3ZM683.5 -99.3H871.9V-62.9H802.5V-48.5H753.2V-62.9H683.5ZM737.7 -52.9V-38H866.6V-1.3H688.7V-52.9ZM974.4 -180.8V-201.7H930.6V-180.8H907.3V-143.6H997.7V-180.8ZM1101.2 -199.1H1057.2V-120.8H1049.3V-199.1H1005.6V-2.6H1049.3V-81.5H1057.2V0H1101.2ZM952.7 -5.2Q971.8 -5.2 983.4 -17.6Q995.1 -29.9 995.1 -49.8V-95.1Q995.1 -115 983.4 -127.3Q971.8 -139.6 952.7 -139.6Q933.5 -139.6 921.7 -127.5Q909.9 -115.3 909.9 -95.1V-49.8Q909.9 -29.6 921.7 -17.4Q933.5 -5.2 952.7 -5.2ZM952.7 -44.5Q950.6 -44.5 949.1 -46Q947.7 -47.4 947.7 -49.5V-95.6Q947.7 -97.7 949.1 -99.2Q950.6 -100.6 952.7 -100.6Q954.7 -100.6 956.1 -99.2Q957.4 -97.7 957.4 -95.6V-49.5Q957.4 -47.4 956.1 -46Q954.7 -44.5 952.7 -44.5Z" fill="#fff"/><path d="M1219.2 -131.3Q1265.4 -134.7 1280.8 -157.2H1224.5V-196.5H1402.6V-157.2H1346.3Q1361.8 -134.7 1407.9 -131.3L1397.4 -94.6Q1370.9 -96.7 1349.5 -105.3Q1328 -114 1313.6 -128.1Q1299.2 -114 1277.7 -105.3Q1256.2 -96.7 1229.7 -94.6ZM1219.2 -39.3V-78.6H1407.9V-39.3H1338.2V0H1288.9V-39.3ZM1627.2 -199.1H1578V-88H1627.2V-124.7H1646.9V-162.7H1627.2ZM1443.3 -196.5V-90.7H1560.2V-196.5H1510.9V-182.4H1492.6V-196.5ZM1492.6 -130V-143.1H1510.9V-130ZM1627.2 -40.3Q1627.2 -57.9 1615.6 -69.3Q1603.9 -80.7 1586.1 -80.7H1490.2Q1472.4 -80.7 1460.7 -69.3Q1449.1 -57.9 1449.1 -40.3Q1449.1 -22.8 1460.7 -11.4Q1472.4 0 1490.2 0H1586.1Q1603.9 0 1615.6 -11.4Q1627.2 -22.8 1627.2 -40.3ZM1573 -45.3Q1575.1 -45.3 1576.6 -43.9Q1578 -42.4 1578 -40.3Q1578 -38.3 1576.6 -36.8Q1575.1 -35.4 1573 -35.4H1503.3Q1501.2 -35.4 1499.8 -36.8Q1498.3 -38.3 1498.3 -40.3Q1498.3 -42.4 1499.8 -43.9Q1501.2 -45.3 1503.3 -45.3Z" fill="#ffd23f"/></g></svg></h1>
   <button id="tiGo" class="go">시작하기</button>
+  <button class="fsb wide" title="전체보기 (Ctrl+Enter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fo" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fi" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg><span>전체보기</span><kbd>Ctrl + Enter</kbd></button>
 </div>
 <div id="rec" role="dialog" aria-modal="true" aria-label="나의 주방 기록">
   <img id="recBg" alt="">
@@ -958,7 +1142,9 @@ kbd{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;pad
 
 <div id="startModal" class="ov show">
   <div class="box" id="stBox">
-    <div class="sttabs"><button class="tab on" data-t="stage">🍳 스테이지</button><button class="tab" data-t="shop">🛍 상점 · 강화</button><span class="wal">🪙 <b id="wal">0</b></span></div>
+    <button class="fsb wide" title="전체보기 (Ctrl+Enter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fo" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fi" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg><span>전체보기</span></button>
+    <button id="howBtn" title="게임 방법 다시 보기"><b>?</b> <span>게임 방법</span></button>
+    <div class="sttabs"><button class="tab on" data-t="stage"><i>🍳</i><span>스테이지</span></button><button class="tab shop" data-t="shop"><i>🛍</i><span>상점 · 강화</span><em id="shopNew"><span>강화 가능!</span></em></button><span class="wal">🪙 <b id="wal">0</b></span></div>
     <div id="shopPane"><h2>상점</h2><p class="st-sub">한 판이 끝날 때마다 번 코인(총 수익)이 <b>클리어 여부와 상관없이</b> 계속 쌓여요. 모은 코인으로 주방을 강화하고 새 캐릭터를 해금하세요!</p><h3 class="sh3">🔧 주방 강화 <small>한 번 사면 모든 스테이지에 계속 적용돼요</small></h3><div id="upgList"></div><h3 class="sh3">🧑‍🍳 캐릭터</h3><div id="shopList"></div></div>
     <div class="stsel" id="stSel"></div>
     <h2 id="stH"></h2>
@@ -974,10 +1160,12 @@ kbd{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;pad
         </div></div>
         <div class="tt">재료 베기</div>
         <div class="tkr">
-          <div class="kl"><div class="kwasd"><span class="kc">W</span><span class="kc">A</span><span class="kc">S</span><span class="kc">D</span></div><span>이동</span></div>
-          <div class="kl"><span class="kc wide ks">Space</span><span>칼질</span></div>
+          <div class="kl konly"><div class="kwasd"><span class="kc">W</span><span class="kc">A</span><span class="kc">S</span><span class="kc">D</span></div><span>이동</span></div>
+          <div class="kl konly"><span class="kc wide ks">Space</span><span>칼질</span></div>
+          <div class="kl tonly"><span class="kc wide">조이스틱</span><span>이동</span></div>
+          <div class="kl tonly"><span class="kc wide">칼질 버튼</span></div>
         </div>
-        <div class="td">재료만 베여요. 터치는 재료를 누르기</div>
+        <div class="td"><span class="konly">재료만 베여요. 터치는 재료를 누르기</span><span class="tonly">재료를 직접 눌러도 달려가서 베어요</span></div>
       </div>
       <div class="tc"><i class="tn">2</i>
         <div class="tv tv-board"><div class="scn">
@@ -990,7 +1178,7 @@ kbd{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;pad
         <div class="tkr">
           <div class="kl"><span class="kc">+</span><span>칸 추가</span></div>
           <div class="kl"><span class="kc">−</span><span>칸 삭제</span></div>
-          <div class="kl"><span class="kc wide" style="min-width:64px">Enter</span><span>다음 칸</span></div>
+          <div class="kl konly"><span class="kc wide" style="min-width:64px">Enter</span><span>다음 칸</span></div><div class="kl tonly"><span class="kc wide" style="min-width:64px">숫자판</span></div>
         </div>
         <div class="td">소수가 나올 때까지 쪼개요</div>
       </div>
@@ -1016,22 +1204,41 @@ kbd{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;pad
         </div></div>
         <div class="tt">던져서 나누기</div>
         <div class="tkr">
-          <div class="kl"><div class="kkeys"><span class="kc">2</span><span class="kc">3</span><span class="kc">5</span><span class="kc">7</span></div><span>숫자 키로 던져요</span></div>
+          <div class="kl"><div class="kkeys"><span class="kc">2</span><span class="kc">3</span><span class="kc">5</span><span class="kc">7</span></div><span class="konly">숫자 키로 던져요</span><span class="tonly">위쪽 탄환 버튼을 눌러요</span></div>
         </div>
-        <div class="td">나눠지는 소수만 먹혀요. 대왕이 1이 되면 클리어!</div>
+        <div class="td">나눠지는 소수만 먹혀요. 소수 하나만 남으면 클리어!</div>
       </div>
     </div>
     <div class="st-quests" id="stQ"></div>
     <div class="st-note" id="stNote"></div>
-    <div class="row"><button id="startBtn" class="go">도전 시작!</button></div>
+    <div class="row strow"><div class="ctl"><span>조작 방법</span><div class="ctlsw" role="group" aria-label="조작 방법"><button data-c="key"><span>⌨ 키보드</span></button><button data-c="touch"><span>👆 터치</span></button></div></div><button id="startBtn" class="go">도전 시작!</button></div>
     <p id="jsWarn">이 문구가 계속 보이면 지금 보는 화면이 게임 실행을 막고 있는 거예요. 파일을 내려받아 Chrome이나 Edge로 직접 열어 주세요.</p>
+  </div>
+</div>
+<div id="ctlModal" class="ov" role="dialog" aria-modal="true" aria-label="조작 방법 고르기">
+  <div class="box">
+    <h2>어떻게 조작할까요?</h2>
+    <div class="ctlc">
+      <button data-c="key"><i>⌨</i><b>키보드</b><small>방향키, 스페이스바, 숫자 키</small></button>
+      <button data-c="touch"><i>👆</i><b>터치</b><small>화면 속 조이스틱과 버튼</small></button>
+    </div>
+    <p>키보드가 잘 안 눌리는 기기라면 <b>터치</b>를 고르세요.<br>스테이지 선택 화면이나 멈춤 화면에서 언제든 바꿀 수 있어요.</p>
+  </div>
+</div>
+<div id="guide" class="ov" role="dialog" aria-modal="true" aria-label="게임 방법">
+  <div class="box">
+    <div class="gtop"><i class="chefpic"></i><h2 id="gdT"></h2></div>
+    <div id="gdV"></div>
+    <p id="gdP" aria-live="polite"></p>
+    <div class="gnav"><button id="gdPrev">◀ 이전</button><span id="gdDots"></span><button id="gdSkip">건너뛰기</button><button id="gdNext" class="go"></button></div>
   </div>
 </div>
 <div id="pauseModal" class="ov">
   <div class="box" style="text-align:center;max-width:380px">
-    <h2>⏸ 일시정지</h2>
-    <p class="st-sub" style="margin:0">Esc 또는 P 키로 계속할 수 있어요</p>
-    <div class="row"><button id="resBtn" class="go">계속하기</button><button id="rstBtn">이 스테이지 처음부터</button><button id="quitBtn">스테이지 선택으로 (포기)</button></div>
+    <h2 id="pzT">⏸ 일시정지</h2>
+    <p class="st-sub" id="pzS" style="margin:0"></p>
+    <div class="ctl" id="pzC"><span>조작 방법</span><div class="ctlsw" role="group" aria-label="조작 방법"><button data-c="key"><span>⌨ 키보드</span></button><button data-c="touch"><span>👆 터치</span></button></div></div>
+    <div class="row"><button id="resBtn" class="go">계속하기</button><button id="rstBtn">이 스테이지 처음부터</button><button id="quitBtn">스테이지 선택으로 나가기</button></div>
   </div>
 </div>
 <div id="endModal" class="ov">
@@ -1048,13 +1255,14 @@ kbd{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;pad
       <div><small>최고 콤보</small><b id="eCombo" class="bf">0</b></div>
     </div>
     <b>내가 손질한 재료</b><div id="hist"></div>
-    <div class="row"><button id="nextBtn" class="go" style="display:none">다음 스테이지 ▶</button><button id="againBtn" class="go">다시 도전하기</button><button id="selBtn">스테이지 선택</button></div>
+    <div class="row"><button id="nextBtn" class="go" style="display:none">다음 스테이지 ▶</button><button id="againBtn" class="go">다시 도전하기</button><button id="selBtn">스테이지 선택</button><button id="endShop">🛍 상점</button></div>
   </div>
 </div>
 <div id="lvlModal" class="ov">
   <div class="box" id="lvBox">
     <h2 id="lvT">LEVEL UP!</h2>
     <p id="lvS"></p>
+    <p id="lvK"><span class="konly">키보드 숫자 키 <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 를 누르거나 카드를 터치하세요</span><span class="tonly">카드를 눌러서 고르세요</span></p>
     <div class="picks" id="picks"></div>
     <div class="lvtm"><div class="lvtb"><i id="lvTf"></i></div><span id="lvTx"></span></div>
     <div class="row"><button id="rrBtn"></button></div>
@@ -1096,6 +1304,7 @@ const T_GAME=150, WW=2480, WH=1910, CUT=10, MAXC=5, MAXK=6, MISS=5, CLEAR=20, SP
 const COMBO_T=9, COMBO_N=5, COMBO_SEC=3;   // 콤보 유지 시간(초, 계산 중엔 멈춤) · 보상 간격 · 시간 보상(초)
 const LV_T=12;   // 레벨업 능력을 고를 수 있는 시간(초). 넘기면 무작위로 자동 선택
 /* ===== 스테이지 데이터: 1·2단계는 주방장의 의뢰를 순서대로 끝내면 클리어, 3단계는 보스전 ===== */
+const DOUGH_LBL='774,144,000';   // 6단계 반죽의 수 (DOUGH_W1의 곱)
 const STAGES=[null,
  {n:1,name:'첫 출근',ic:'🍳',rooms:['kit'],doors:[],time:240,nw:10,cap:30,pool:[2,2,3,3,5,7,11,13],hearts:false,boss:false,starC:5,starT:100,
   story:'<b>주방장</b> “내가 시범 보인 대로만 해라. 재료를 베고, <b>소수</b>만 남을 때까지 쪼개는 거다. 첫날이니 작은 숫자로만 골라 놨다!”',
@@ -1107,22 +1316,22 @@ const STAGES=[null,
    {k:'done',n:4,rw:10,t:'재료 4개 완성',say:'첫 의뢰다. 재료 4개를 소수가 될 때까지 쪼개 내와라. 소수는 칼이 안 들어가니 건드리지 마!'},
    {k:'has',p:3,n:3,rw:10,t:'3이 들어간 재료 3개',say:'제법인데? 이번엔 3이 들어간 재료(6, 9, 12, 15…)만 골라 3개 손질해 봐라.'},
    {k:'combo',n:4,rw:10,t:'콤보 4 만들기',say:'칼질은 리듬이야. 멈추지 말고 다음 재료를 이어서 쪼개 콤보 4를 만들어 봐라!'},
-   {k:'shot',n:2,rw:12,t:'원샷 2번 (3칸 이상으로 한 번에)',say:'한 번에 여러 조각으로 쪼개면 훨씬 빠르지. 3칸 이상으로 단번에 쪼개는 원샷, 두 번 보여 봐라!'},
+   {k:'shot',n:2,rw:12,t:'원샷 2번',ex:[12,[3,4],[2,2,3]],say:'원샷은 재료를 한 번에 3조각 이상으로 쪼개는 거다. 12를 2×2×3으로! [+] 키로 칸을 늘려라.'},
    {k:'big',v:20,n:3,rw:10,t:'20 이상 재료 3개',say:'큰 재료도 겁내지 마라. 20 이상인 재료 3개를 손질해 와!'},
    {k:'done',n:10,rw:0,t:'마감 주문: 재료 10개 완성',say:'마감 손님이 몰려온다! 재료 10개만 내보내면 오늘 영업 끝이다. 끝까지 힘내라!'}
   ]},
- {n:2,name:'냉장실 개방',ic:'❄',rooms:['kit','fri'],doors:['kitE','friW'],time:270,nw:15,cap:90,pool:[2,2,3,3,5,5,7,11,13],hearts:false,boss:false,starC:6,starT:90,
-  story:'<b>주방장</b> “냉장실 문을 열어 놨다. 복도를 건너면 차가운 <b>냉장실</b>이야. 오늘은 재료가 두 방에 나뉘어 있으니 부지런히 오가라!”',
+ {n:2,from:'fri',name:'냉장실 개방',ic:'❄',rooms:['kit','fri'],doors:['kitE','friW'],time:270,nw:15,cap:90,pool:[2,2,3,3,5,5,7,11,13],hearts:false,boss:false,starC:6,starT:90,
+  story:'<b>주방장</b> “냉장실 문을 열어 놨다. 오늘은 새로 연 <b>냉장실</b>에서 시작이다. 재료가 두 방에 나뉘어 있으니 복도를 부지런히 오가라!”',
   sub:'<b>방이 두 개</b>로 늘고, 숫자는 <b>90 이하</b>예요. 제한시간 <b>4:30</b> 안에 의뢰를 <b>모두 끝내면</b> 클리어!',
-  note:'<span class="st-pill good">🔥 콤보 5번마다 보상! ⏱ +3초와 🎁 아이템이 번갈아 나와요</span><span class="st-pill good">⏱ 의뢰를 끝낼 때마다 시간 보너스 · 🚪 복도를 건너 냉장실로 · 🎁 아이템 줍기</span>',
-  intro:'냉장실이 열렸다! 복도를 건너면 싱싱한 재료가 한가득이지. 오늘은 의뢰가 좀 까다로울 거다.',
+  note:'<span class="st-pill good">🔥 콤보 5번마다 보상! ⏱ +3초와 🎁 아이템이 번갈아 나와요</span><span class="st-pill good">⏱ 의뢰를 끝낼 때마다 시간 보너스 · 🚪 냉장실에서 시작, 복도로 두 방 오가기 · 🎁 아이템 줍기</span>',
+  intro:'여기가 새로 연 냉장실이다! 복도를 건너면 주방이지. 오늘은 의뢰가 좀 까다로울 거다.',
   clear:'냉장실까지 접수했군! 다음은 진짜 시험이다. 저 바싹 마른 바게트를 쓰러뜨려 봐라.',
   q:[
    {k:'done',n:4,rw:10,t:'재료 4개 완성',say:'오늘은 재료 4개부터 시작하자. 손 풀 시간이다.'},
-   {k:'room',room:'fri',n:3,rw:12,t:'냉장실에서 3개 완성',say:'냉장실에 싱싱한 재료가 가득해. 복도를 건너 냉장실에서 3개 손질해 와!'},
+   {k:'room',room:'fri',n:3,rw:12,t:'냉장실에서 3개 완성',say:'냉장실에 싱싱한 재료가 가득하다. 냉장실에서 3개 손질해라!'},
    {k:'combo',n:4,rw:10,t:'콤보 4 만들기',say:'콤보 4! 손이 식으면 안 된다. 쉬지 말고 이어서 쪼개라.'},
    {k:'has',p:5,n:2,rw:12,t:'5가 들어간 재료 2개',say:'이번엔 5가 들어간 재료(10, 15, 20, 25…) 2개다. 어렵지 않지?'},
-   {k:'shot',n:2,rw:12,t:'원샷 2번 (3칸 이상으로 한 번에)',say:'원샷 2번! 한 번에 3칸 이상으로 쪼개라. 손님이 기다린다!'},
+   {k:'shot',n:2,rw:12,t:'원샷 2번',ex:[12,[3,4],[2,2,3]],say:'원샷 2번! 12를 2×2×3으로 쪼개듯 한 번에 3조각 이상으로 쪼개라. [+] 키로 칸을 늘려!'},
    {k:'pow',n:3,rw:12,t:'같은 소수가 2번 이상 나오는 재료 3개',say:'12=2×2×3처럼 같은 소수가 두 번 이상 나오는 재료 3개다. 8, 12, 18, 20, 45… 거듭제곱으로 쓸 수 있는 수지!'},
    {k:'done',n:10,rw:0,t:'마감 주문: 재료 10개 완성',say:'마감 손님 폭주다! 재료 10개를 내보내면 오늘도 영업 끝이다!'}
   ]},
@@ -1132,41 +1341,41 @@ const STAGES=[null,
   note:'<span class="st-pill bad">✕ 안 나눠지는 탄환을 던지면 ♥ −1</span><span class="st-pill good">⭐ 레벨업하면 능력 선택 · 🎁 맵에 떨어진 아이템 주워 쓰기</span>',
   intro:'칼이 안 들어가는 바게트 대왕이다! 재료를 소수로 쪼개 탄환을 만들어라!',
   clear:'그 딱딱한 대왕을 소인수분해로 쓰러뜨리다니, 제법인데! 견습은 졸업이다!'}
- ,{n:4,name:'화로실 개방',ic:'🔥',rooms:['kit','fri','fur'],doors:['kitE','friW','kitS','furN'],time:290,nw:18,cap:120,fmin:2,fmax:4,pool:[2,2,3,3,5,5,7,11,13],hearts:false,boss:false,starC:6,starT:80,
+ ,{n:4,from:'fur',name:'화로실 개방',ic:'🔥',rooms:['kit','fri','fur'],doors:['kitE','friW','kitS','furN'],time:290,nw:18,cap:120,fmin:2,fmax:4,pool:[2,2,3,3,5,5,7,11,13],hearts:false,boss:false,starC:6,starT:80,
   story:'<b>주방장</b> “이번엔 아래쪽 <b>화로실</b>까지 열었다. 방이 셋이니 뛰어다닐 각오 해라. 재료도 커지고 의뢰도 만만치 않을 거다!”',
   sub:'<b>방이 세 개</b>, 숫자는 <b>120 이하</b>(최대 4조각)예요. 제한시간 <b>4:50</b> 안에 의뢰를 <b>모두 끝내면</b> 클리어!',
   note:'<span class="st-pill good">🔥 콤보 5번마다 보상! ⏱ +3초와 🎁 아이템이 번갈아 나와요</span><span class="st-pill good">⏱ 의뢰를 끝낼 때마다 시간 보너스 · 🚪 방이 셋이라 이동이 길어요 · 🎁 아이템 줍기</span>',
-  intro:'화로실이 열렸다! 방이 셋이니 재료 찾아 뛰어다녀라. 의뢰도 만만치 않을 거다!',
+  intro:'여기가 새로 연 화로실이다! 방이 셋이니 재료 찾아 뛰어다녀라. 의뢰도 만만치 않을 거다!',
   clear:'화로실까지 접수했군! 내일은 세척실이다. 마지막 방이 남았지.',
   q:[
    {k:'done',n:4,rw:12,t:'재료 4개 완성',say:'오늘은 재료 4개로 시작이다. 방이 넓으니 먼저 감부터 잡아라.'},
-   {k:'room',room:'fur',n:3,rw:14,t:'화로실에서 3개 완성',say:'새로 연 화로실로 가서 3개 손질해 와라. 불 조심!'},
+   {k:'room',room:'fur',n:3,rw:14,t:'화로실에서 3개 완성',say:'새로 연 화로실에서 3개 손질해라. 불 조심!'},
    {k:'has',p:7,n:2,rw:12,t:'7이 들어간 재료 2개',say:'7이 들어간 재료(14, 21, 28, 35…) 2개다. 이젠 7도 알아봐야지.'},
-   {k:'shot',n:3,rw:14,t:'원샷 3번 (3칸 이상으로 한 번에)',say:'원샷 세 번! 12, 18, 30처럼 세 조각 이상 나오는 재료를 한 번에 쪼개라.'},
+   {k:'shot',n:3,rw:14,t:'원샷 3번',ex:[12,[3,4],[2,2,3]],say:'원샷 세 번! 12, 18, 30처럼 세 조각 이상 나오는 재료를 한 번에 쪼개라. [+] 키로 칸을 늘려!'},
    {k:'big',v:60,n:2,rw:14,t:'60 이상 재료 2개',say:'큰 재료를 다룰 줄 알아야 진짜 요리사다. 60 이상인 재료 2개!'},
    {k:'pow',n:3,rw:14,t:'같은 소수가 2번 이상 나오는 재료 3개',say:'같은 소수가 두 번 이상 나오는 재료 3개! 거듭제곱으로 쓰면 깔끔해지는 녀석들이다.'},
    {k:'done',n:10,rw:0,t:'마감 주문: 재료 10개 완성',say:'마감 손님이 몰려온다! 재료 10개만 내보내면 오늘 영업 끝이다!'}
   ]}
- ,{n:5,name:'세척실 개방',ic:'🫧',rooms:['kit','fri','fur','wash'],doors:['kitE','friW','furE','washW','kitS','friS','furN','washN'],time:320,nw:20,cap:150,fmin:2,fmax:4,pool:[2,2,3,3,5,5,7,7,11,13],hearts:false,boss:false,starC:8,starT:90,
+ ,{n:5,from:'wash',name:'세척실 개방',ic:'🫧',rooms:['kit','fri','fur','wash'],doors:['kitE','friW','furE','washW','kitS','friS','furN','washN'],time:320,nw:20,cap:150,fmin:2,fmax:4,pool:[2,2,3,3,5,5,7,7,11,13],hearts:false,boss:false,starC:8,starT:90,
   story:'<b>주방장</b> “마지막 방, <b>세척실</b>까지 모두 열었다! 이제 가게 전체가 네 일터다. 방이 넷, 재료는 더 크고 더 많다. 해낼 수 있겠지?”',
   sub:'<b>방이 네 개</b>, 숫자는 <b>150 이하</b>(최대 4조각)예요. 제한시간 <b>5:20</b> 안에 의뢰를 <b>모두 끝내면</b> 클리어!',
   note:'<span class="st-pill good">🔥 콤보 5번마다 보상! ⏱ +3초와 🎁 아이템이 번갈아 나와요</span><span class="st-pill good">⏱ 의뢰를 끝낼 때마다 시간 보너스 · 🚪 가게 전체를 오가요 · 🎁 아이템 줍기</span>',
-  intro:'세척실까지 전부 열렸다! 이게 우리 가게의 진짜 모습이지. 의뢰가 까다로우니 각오해라!',
+  intro:'여기가 새로 연 세척실이다! 이제 방이 전부 열렸다. 이게 우리 가게의 진짜 모습이지. 의뢰가 까다로우니 각오해라!',
   clear:'가게 전체를 접수했군! 이제 진짜 마지막 시험이다. 저 반죽이 슬슬 부풀어 오르고 있어…',
   q:[
    {k:'done',n:4,rw:12,t:'재료 4개 완성',say:'가게가 넓어졌으니 몸부터 풀어라. 재료 4개!'},
-   {k:'room',room:'wash',n:3,rw:15,t:'세척실에서 3개 완성',say:'새로 연 세척실이다. 복도 끝까지 가서 3개 손질해 와라!'},
+   {k:'room',room:'wash',n:3,rw:15,t:'세척실에서 3개 완성',say:'새로 연 세척실에서 3개 손질해라!'},
    {k:'has',p:7,n:3,rw:12,t:'7이 들어간 재료 3개',say:'7이 들어간 재료(14, 21, 35, 42…) 3개다. 이제 눈에 익었겠지?'},
-   {k:'shot',n:2,m:4,rw:15,t:'원샷 2번 (4칸으로 한 번에)',say:'이번엔 네 조각이다! 16, 24, 36, 40, 60처럼 잘게 쪼개지는 재료를 노려라. [+] 키로 칸을 늘려!'},
+   {k:'shot',n:2,m:4,rw:15,t:'네 조각 원샷 2번',ex:[24,[4,6],[2,2,2,3]],say:'이번엔 네 조각 원샷이다! 16, 24, 36, 40, 60처럼 잘게 쪼개지는 재료를 노려라. [+] 키로 칸을 늘려!'},
    {k:'combo',n:6,rw:12,t:'콤보 6 만들기',say:'콤보 6이다. 끊기기 전에 다음 재료로 뛰어라!'},
    {k:'room',room:'fur',n:3,rw:12,t:'화로실에서 3개 완성',say:'화로실로 돌아가 3개. 가게 끝에서 끝으로 뛰어야 할 거다.'},
    {k:'big',v:80,n:2,rw:14,t:'80 이상 재료 2개',say:'덩치 큰 재료 시간이다. 80 이상인 재료 2개를 내와라.'},
    {k:'done',n:12,rw:0,t:'마감 주문: 재료 12개 완성',say:'마감 손님이 한꺼번에 들이닥친다! 재료 12개를 내보내면 끝이다. 마지막까지 힘내라!'}
   ]}
  ,{n:6,name:'분열하는 반죽',ic:'🍞',rooms:['kit','fri','fur','wash'],doors:['kitE','friW','furE','washW','kitS','friS','furN','washN'],time:300,nw:0,cap:150,pool:[2,3,5,7],hearts:false,boss:false,dough:true,starC:6,starT:60,
-  story:'<b>주방장</b> “저 거대한 <b>반죽</b>을 봐라! 숫자가 <b>209,563,200</b>이야. 이 녀석은 때가 되면 여러 덩이로 <b>분열</b>한다. 갈라진 덩이를 전부 소인수분해해라. 놓치면 도로 뭉쳐 버린다!”',
-  sub:'<b>5:00</b> 안에 갈라진 반죽 덩이를 <b>모두 소수로 쪼개면</b> 클리어! 분열한 뒤 <b>90초</b> 안에 못 끝낸 덩이는 다시 뭉쳐요.',
-  note:'<span class="st-pill good">🔥 콤보 5번마다 보상! ⏱ +3초와 🎁 아이템이 번갈아 나와요</span><span class="st-pill good">🍞 덩이 하나를 끝낼 때마다 시간 +6초 · 반죽의 숫자가 점점 줄어요 · 🎁 아이템 줍기</span>',
+  story:'<b>주방장</b> “저 거대한 <b>반죽</b>을 봐라! 숫자가 무려 <b>'+DOUGH_LBL+'</b>이다! 때가 되면 <b>여섯 덩이</b>로 갈라져 재빠르게 도망친다. 세 덩이를 없애면 겁먹고 <b>도로 뭉치니</b> 끈질기게 쪼개라!”',
+  sub:'<b>5:00</b> 안에 끝내요. 페이즈 1·2에서는 <b>덩이 3개</b>를 없애면 도로 뭉치고, 페이즈 3에서 <b>모두 없애면</b> 클리어!',
+  note:'<span class="st-pill good">🔥 콤보 5번마다 보상! ⏱ +3초와 🎁 아이템이 번갈아 나와요</span><span class="st-pill good">🍞 덩이 하나를 끝낼 때마다 시간 +6초 · 분열한 지 60초가 지나도 뭉쳐요 · 뭉칠 때 재료를 주워 먹어요</span>',
   intro:'저 거대한 반죽이 곧 갈라진다! 덩이마다 소수가 될 때까지 쪼개라!',
   clear:'그 어마어마한 반죽을 전부 소인수분해하다니… 오늘부터 너는 정식 요리사다!'}
  ,{n:7,name:'대목 영업',ic:'🏮',rooms:['kit','fri','fur','wash'],doors:['kitE','friW','furE','washW','kitS','friS','furN','washN'],time:330,nw:22,cap:200,fmin:2,fmax:4,pool:[2,2,3,3,5,5,7,7,11,13],hearts:false,boss:false,starC:8,starT:80,
@@ -1179,7 +1388,7 @@ const STAGES=[null,
    {k:'done',n:5,rw:12,t:'재료 5개 완성',say:'대목의 시작이다. 재료 5개로 몸부터 풀어라!'},
    {k:'has',p:11,n:2,rw:14,t:'11이 들어간 재료 2개',say:'11이 들어간 재료(22, 33, 44, 55…) 2개. 같은 숫자가 나란한 수를 찾아봐라.'},
    {k:'room',room:'wash',n:3,rw:14,t:'세척실에서 3개 완성',say:'세척실에 재료가 쌓였다. 3개 손질해 와라.'},
-   {k:'shot',n:2,m:4,rw:15,t:'원샷 2번 (4칸으로 한 번에)',say:'네 조각으로 한 번에! 두 번 해내라.'},
+   {k:'shot',n:2,m:4,rw:15,t:'네 조각 원샷 2번',ex:[24,[4,6],[2,2,2,3]],say:'24를 2×2×2×3으로 쪼개듯 네 조각으로 한 번에! 두 번 해내라.'},
    {k:'combo',n:7,rw:14,t:'콤보 7 만들기',say:'콤보 7이다. 멈추지 말고 이어 가라!'},
    {k:'big',v:100,n:2,rw:14,t:'100 이상 재료 2개',say:'큰 재료의 시간이다. 100 이상 재료 2개!'},
    {k:'pow',n:4,rw:14,t:'같은 소수가 2번 이상 나오는 재료 4개',say:'같은 소수가 두 번 이상 나오는 재료 4개! 이제 척 보면 알겠지?'},
@@ -1193,7 +1402,7 @@ const STAGES=[null,
   clear:'폭풍을 뚫었다! 이제 가게의 진짜 주인, 만두 대왕이 눈을 뜬다…',
   q:[
    {k:'done',n:5,rw:12,t:'재료 5개 완성',say:'폭풍 전야다. 재료 5개부터 처리해라!'},
-   {k:'shot',n:2,m:4,rw:16,t:'원샷 2번 (4칸으로 한 번에)',say:'네 조각 원샷 두 번! 24, 36, 40, 60, 84처럼 잘게 쪼개지는 재료를 노려라.'},
+   {k:'shot',n:2,m:4,rw:16,t:'네 조각 원샷 2번',ex:[24,[4,6],[2,2,2,3]],say:'네 조각 원샷 두 번! 24, 36, 40, 60, 84처럼 잘게 쪼개지는 재료를 노려라.'},
    {k:'has',p:13,n:2,rw:14,t:'13이 들어간 재료 2개',say:'13이 들어간 재료(26, 39, 52, 65…) 2개!'},
    {k:'room',room:'fur',n:3,rw:14,t:'화로실에서 3개 완성',say:'화로실에서 3개 손질해라.'},
    {k:'big',v:150,n:2,rw:15,t:'150 이상 재료 2개',say:'150 이상 큰 재료 2개를 내와라!'},
@@ -1554,7 +1763,7 @@ function renderUpg(){
 }
 function renderShop(){
   renderUpg();
-  $('wal').textContent=wallet.toLocaleString();
+  $('wal').textContent=wallet.toLocaleString(); $('shopNew').style.display=canUpg()?'':'none';
   $('shopList').innerHTML=CHARS.map(c=>{
     const own=owned.indexOf(c.id)>=0, on=curChar===c.id;
     const pv='<div class="pv"><img alt="" src="'+c.spr.idle.u+'"><img alt="" src="'+c.spr.run.u+'"></div>';
@@ -1596,6 +1805,8 @@ const S={run:false,coins:0,coinD:0,earned:0,combo:0,left:T_GAME,roses:ROSE0,arm:
   face:1.57,sw:null,cool:0,af:0,go:null,target:null,act:null,down:false,keys:{},pend:null,up:{},done:0,cuts:0,miss:0,auto:0,hist:[],ht:0,id:1,xp:0,lvl:1,lvQ:0,rr:1,pause:false,bestC:0,opts:[],inv:{bomb:0,wise:0},wise:0,wz:0,items:[],itT:10};
 S.rcSum=0; S.rcN=0; S.hearts=HMAX(); S.win=false; S.fail=false; S.winT=0; S.stack={}; S.ammo={}; S.shots=[]; S.boss=null; S.clT=0;
 S.stg=1; S.el=0; S.qi=0; S.qp=0; S.qOn=false; S.qW=false; S.lvT=0; S.pool=null;
+let TM=false;                                     // 터치 조작 모드
+const keyTx=t=>!TM?t:String(t).replace(/\[\+\] 키/g,'[+ 칸] 버튼').replace(/숫자 키\(2·3·5·7\)로/g,'위쪽 탄환 버튼을 눌러').replace(/\[\d\] 키로 대왕에게/g,'위쪽 버튼을 눌러 대왕에게').replace(/\([A-Z] 키로 사용\)/g,'(왼쪽 아이템 버튼으로 사용)').replace('버튼로','버튼으로').replace('버튼를','버튼을');
 let last=0, toastT=null;
 const lv=id=>S.up[id]|0, stage=()=>2+Math.floor(S.done/2), rnd=(a,b)=>a+Math.random()*(b-a), T=()=>performance.now()/1000;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -1676,16 +1887,34 @@ function qPred(){                                  // 지금 의뢰에 맞는 �
   if(q.k==='has') return n=>n%q.p===0;
   if(q.k==='big') return n=>n>=q.v;
   if(q.k==='pow') return rept;
-  if(q.k==='shot'&&(q.m||3)>=4) return n=>facs(n).length>=q.m;
+  if(q.k==='shot') return n=>facs(n).length>=(q.m||3);
   return null;
 }
-function spawnWild(kind){
+function numFor(pd){                               // 조건에 맞는 수를 이 스테이지의 재료 범위에서 직접 찾아 고름 (못 찾는 일이 없게)
+  const c=levelConfig(1), ps=Array.from(new Set(c.pool)), has=v=>S.cr.some(x=>x.v===v), a=[];
+  for(let v=4;v<=c.cap;v++){const f=facs(v); if(f.length>=c.min&&f.length<=c.max&&f.every(p=>ps.indexOf(p)>=0)&&pd(v)) a.push(v);}
+  const b=a.filter(v=>!has(v)), l=b.length?b:a; return l.length?l[Math.floor(Math.random()*l.length)]:0;
+}
+const Q_KEEP=3, Q_P=.7;                            // 의뢰에 맞는 재료를 늘 3개 이상 유지 · 새로 나오는 재료가 의뢰에 맞을 확률
+let stockT=0;
+function questStock(dt){                          // 의뢰에 맞는 재료가 모자라면 바로 채움: 화면 밖의 관계없는 재료 하나와 바꾸고, 없으면 하나 더 내보냄
+  stockT-=dt; if(stockT>0||!S.qOn||S.win||S.pend) return; stockT=.4;
+  const q=qCur(); if(!q) return;
+  const pd=qPred(), rm=q.k==='room'?q.room:null; if(!pd&&!rm) return;
+  const fit=c=>rm?(roomAt(c.x,c.y)||{}).id===rm:pd(c.v), wild=S.cr.filter(c=>!c.g.t0&&!c.leaving&&!c.fz&&c.v!==null);
+  if(wild.filter(fit).length>=Q_KEEP) return;
+  const off=wild.filter(c=>!fit(c)&&!c.kind&&c._v===false&&c!==S.target).sort((a,b)=>Math.hypot(b.x-S.chef.x,b.y-S.chef.y)-Math.hypot(a.x-S.chef.x,a.y-S.chef.y));
+  if(off.length) remove(off[0]);
+  spawnWild('',true);
+}
+function spawnWild(kind,force){
   let v=makeNumber(1);
   const pd=kind?null:qPred();
-  if(pd&&Math.random()<.55){for(let t=0;t<80;t++){const n=makeNumber(1); if(pd(n)){v=n;break;}}}
+  if(force&&pd) v=numFor(pd)||v;
+  else if(pd&&Math.random()<(S.boss?.55:Q_P)){for(let t=0;t<80;t++){const n=makeNumber(1); if(pd(n)){v=n;break;}}}
   const q0=S.qOn&&qCur(), cnt={};
   OPENR.forEach(r=>{cnt[r.id]=0;}); S.cr.forEach(c=>{if(c.g.t0||c.leaving) return; const r=roomAt(c.x,c.y); if(r&&cnt[r.id]!==undefined) cnt[r.id]++;});
-  const want=(!kind&&q0&&q0.k==='room'&&cnt[q0.room]<7&&Math.random()<.6)?OPENR.find(r=>r.id===q0.room)
+  const want=(!kind&&q0&&q0.k==='room'&&(force||cnt[q0.room]<7&&Math.random()<Q_P))?OPENR.find(r=>r.id===q0.room)
     :OPENR.slice().sort((a,b)=>cnt[a.id]-cnt[b.id]||Math.random()-.5)[0];                       // 재료가 가장 적은 방부터 채워 한 방에 몰리지 않게
   let bx=0,by=0,bs=-1;
   for(let n=0;n<40;n++){                          // 주방장·다른 재료와 멀리 떨어진 자리를 골라 겹치지 않게 등장
@@ -1705,7 +1934,7 @@ function fillWild(){
 
 /* ===== 화면 보조 ===== */
 function toast(m,k){
-  toastEl.textContent=m; toastEl.className='show '+(k||'');
+  toastEl.textContent=keyTx(m); toastEl.className='show '+(k||'');
   clearTimeout(toastT); toastT=setTimeout(()=>{toastEl.className='';},1600);
 }
 function floaty(x,y,t,cls){
@@ -1754,20 +1983,23 @@ function updateEq(){
 let idleT='', sayOn=false;
 const NB='\u00a0';
 function glue(t){                                  // "재료 4개", "안 들어가니"처럼 한 덩어리로 읽히는 말이 줄 끝에서 갈라지지 않게 묶음
-  return t.replace(/([가-힣]) (?=\d+(?:개|번|칸|장|초)?)/g,'$1'+NB).replace(/(^|[\s(])(안|못|더|한|두|세|네|첫|새|큰|이|그|저|꼭|다|내|네가|또) (?=[가-힣])/g,'$1$2'+NB).replace(/ (수|것|거다|게다|때|줄|뒤|셋|넷)(?=[가-힣.,!?]*(?:\s|$))/g,NB+'$1').replace(/ (이상)/g,NB+'$1').replace(/(소수가) (?=될)/g,'$1'+NB).replace(/, (?=\d)/g,','+NB);
+  return t.replace(/\[\+ 칸\] 버튼/g,'[+'+NB+'칸]'+NB+'버튼').replace(/\[\+\] 키/g,'[+]'+NB+'키').replace(/([가-힣]) (?=\d+(?:개|번|칸|장|초)?)/g,'$1'+NB).replace(/(^|[\s(])(안|못|더|한|두|세|네|첫|새|큰|이|그|저|꼭|다|내|네가|또) (?=[가-힣])/g,'$1$2'+NB).replace(/ (수|것|거다|게다|때|줄|뒤|셋|넷)(?=[가-힣.,!?]*(?:\s|$))/g,NB+'$1').replace(/ (이상)/g,NB+'$1').replace(/(소수가) (?=될)/g,'$1'+NB).replace(/, (?=\d)/g,','+NB);
 }
 function sayHTML(t){
-  $('say').innerHTML='<div class="sayh"><i class="chefpic"></i><b>주방장</b></div>'+t.split(/(?<=[.!?])\s+/).map(x=>'<p>'+glue(x)+'</p>').join('');
+  $('say').innerHTML='<div class="sayh"><i class="chefpic"></i><b>주방장</b></div>'+keyTx(t).split(/(?<=[.!?])\s+/).map(x=>'<p>'+glue(x)+'</p>').join('');
 }
 function setHint(){
   actsEl.style.display='none';
   $('side-l').classList.toggle('pend',!!S.pend);
   board.classList.toggle('pend',!!S.pend);
   $('eq').classList.toggle('show',!!S.pend);
-  if(S.pend){updateEq();actsEl.style.display='flex';}
-  else{ idleT=STG.dump?'합성수 카드를 베어 방패를 부숴라. 소수 카드는 베면 안 된다! 열리면 소인수를 입력해라.':STG.boss?'재료를 쪼개 소수를 모아라. 같은 소수 3개 = 탄환 1개! 숫자 키(2·3·5·7)로 대왕에게 던져라.':STG.dough?'갈라진 반죽 덩이를 소수가 될 때까지 쪼개라. 시간 안에 모두 끝내야 한다!':'재료를 소수가 될 때까지 쪼개 완성해라. 위쪽 의뢰를 순서대로 끝내면 클리어다!'; if(!sayOn) sayHTML(idleT); }
+  if(S.pend){updateEq();actsEl.style.display='flex';
+    const q=S.qOn&&qCur(), need1=q&&q.k==='shot'?(q.m||3):0, hot=need1>S.pend.kids.length;       // 원샷 의뢰 중인데 칸이 모자라면 [+]를 강조
+    $('plusBtn').classList.toggle('hot',hot); $('plusBtn').innerHTML='<kbd>+</kbd> 칸 늘리기';
+  }
+  else{ idleT=STG.dump?'합성수 카드를 베어 방패를 부숴라. 소수 카드는 베면 안 된다! 열리면 소인수를 입력해라.':STG.boss?'재료를 쪼개 소수를 모아라. 같은 소수 3개 = 탄환 1개! 숫자 키(2·3·5·7)로 대왕에게 던져라.':STG.dough?'갈라진 반죽 덩이를 소수가 될 때까지 쪼개라. 세 덩이를 없애면 도로 뭉치니 준비해라!':'재료를 소수가 될 때까지 쪼개 완성해라. 위쪽 의뢰를 순서대로 끝내면 클리어다!'; if(!sayOn) sayHTML(idleT); }
 }
-function itHTML(k,ic,n,c){return '<kbd>'+k+'</kbd><span class="iic">'+ICO[ic]+'</span><span class="itx">'+n+'<b>×'+c+'</b></span>';}
+function itHTML(k,ic,n,c){return '<kbd>'+k+'</kbd><span class="iic">'+ICO[ic]+'</span><span class="itx"><span class="itn">'+n+'</span><b>×'+c+'</b></span>';}
 function setArm(on){
   S.arm=!!on&&S.run&&S.roses>0;
   const b=$('roseBtn');
@@ -1831,7 +2063,8 @@ function kid(P){
   inp.setAttribute('inputmode','numeric'); inp.setAttribute('autocomplete','off'); inp.setAttribute('aria-label','쪼개진 수');
   inp.addEventListener('input',()=>{inp.value=inp.value.replace(/[^0-9]/g,'').slice(0,3);checkPend(false);updateEq();});
   inp.addEventListener('keydown',onKey);
-  inp.addEventListener('focus',()=>{try{inp.select();}catch(e){}updateEq();});
+  roInput(inp);
+  inp.addEventListener('focus',()=>{try{inp.select();}catch(e){} inp._new=true; P.kids.forEach(k=>k.inp&&k.inp.classList.toggle('cur',k.inp===inp)); updateEq();});
   c.el.appendChild(inp); c.inp=inp; P.kids.push(c);
   return c;
 }
@@ -1931,6 +2164,11 @@ function accept(vals,free){
       floaty(p.x,p.y-p.r-48,'경험치 +'+bx,'crit');
       toast('원샷 '+vals.length+'칸! 추가 경험치 +'+bx,'ok');
     }
+    const sq=S.qOn&&qCur(), sm=sq&&sq.k==='shot'?(sq.m||3):0;
+    if(sm&&vals.length<sm&&facs(p.v).length>=sm&&S.shTip!==S.qi+'b'){      // 원샷이 되는 재료를 두 칸으로 쪼갰을 때: 의뢰마다 두 번까지 알려줌
+      S.shTip=S.shTip===S.qi+'a'?S.qi+'b':S.qi+'a';
+      say('방금 건 '+vals.length+'조각이라 원샷이 아니다! 칸을 채우기 전에 [+] 키를 눌러 '+sm+'칸으로 늘려라.',7000);
+    }
     const got=earn(gain,p.x,p.y-p.r,m>=3||vals.length>2,pre);
     p.g.sum=(p.g.sum||0)+got;
   }
@@ -1956,6 +2194,7 @@ function comboStep(dt){                           // 다음 재료를 늦게 베
   S.cbT-=dt; if(S.cbT<=0){S.combo=0; S.cbT=0;}
 }
 function finish(g,mem){
+  if(g.kind==='dough'&&S.dough&&S.dough.ph!=='split') return;      // 도로 뭉치는 중인 덩이
   const vals=mem.map(c=>c.v).sort((a,b)=>a-b);
   const speed=Math.max(0,Math.round(SPP*vals.length-(T()-g.t0)));
   let gain=CLEAR+speed; const ex=[];
@@ -2028,30 +2267,47 @@ function bossStep(dt){                                   // 대왕은 자기 방
 }
 
 /* ===== STAGE 6: 분열하는 반죽 ===== */
-const DOUGH_N=209563200, DOUGH_W1=[180,105,126,88], DOUGH_PRE=8, DOUGH_PRE2=6, DOUGH_WIN=90, DOUGH_BONUS=6, DOUGH_POS={x:780,y:480};
+const DOUGH_W1=[100,40,28,24,18,16];                                            // 첫 분열에서 나오는 덩이들 (반죽의 수 = 이 수들의 곱). 어떤 3개를 먼저 없애도 소인수가 10개 이상 남음
+const bprod=a=>a.reduce((x,y)=>x*y,1), DOUGH_N=bprod(DOUGH_W1);
+const DOUGH_NEED=3, DOUGH_PH=3;                                                 // 페이즈 1·2에서는 덩이 3개를 없애면 바로 도로 뭉침 → 페이즈 3에서 끝냄
+const DOUGH_V={flee:235,cut:185,w0:130,w1:195,out:265};                         // 덩이 속도: 도망 · 한 번 쪼갠 조각 · 돌아다님(최소·최대) · 막 갈라졌을 때 (요리사는 285)
+const DOUGH_PRE=8, DOUGH_PRE2=5, DOUGH_WIN=60, DOUGH_BONUS=6, DOUGH_POS={x:780,y:480};
 const fmtN=n=>n.toLocaleString('en-US');
 function dRect(on){const R=S.bossRect,B=S.dough.B; if(!R) return; if(on){R.x=B.x-.8*B.r;R.w=1.6*B.r;R.y=B.y-.1*B.r;R.h=.7*B.r;}else{R.x=-999;R.y=-999;R.w=0;R.h=0;}}
-function dRem(){const D=S.dough; return D.ph==='pre'?D.V:D.gs.filter(g=>!g.done).reduce((a,g)=>a*g.v0,1);}
+function dRem(){const D=S.dough; return D.ph==='pre'?D.V:bprod(D.gs.filter(g=>!g.done).map(g=>g.v0));}
 function makeDough(){
   dropBoss();
   S.bossRect={x:-999,y:-999,w:0,h:0,bossRect:true}; RECTS.push(S.bossRect);
   const B=mkCr({v:1,x:DOUGH_POS.x,y:DOUGH_POS.y,ti:0,kind:'dboss',fz:true,g:{v0:DOUGH_N,kind:'dboss',t0:null,miss:0}});
-  B.r=96; B.el.style.width=B.el.style.height=2*B.r+'px'; B.nm.textContent=fmtN(DOUGH_N); B.nm.setAttribute('font-size',14.5); B.lp.textContent='';
-  S.dough={B:B,V:DOUGH_N,ph:'pre',t:DOUGH_PRE,wave:0,gs:[],shake:false};
+  B.lp.textContent='';
+  S.dough={B:B,V:DOUGH_N,F:DOUGH_W1,ph:'pre',t:DOUGH_PRE,wave:0,gs:[],shake:false};
+  doughFace();
   dRect(true);
 }
-function dPart(V){                                // V의 소인수를 2~4개의 덩이로 나눔 (가장 큰 덩이가 너무 커지지 않게)
-  const f=facs(V), m=Math.max(1,Math.min(4,Math.floor(f.length/2),Math.round(f.length/3)));
-  let best=null,bm=1e18;
-  for(let t=0;t<80;t++){
-    const a=f.slice().sort(()=>Math.random()-.5), gs=[]; for(let i=0;i<m;i++) gs.push(1);
-    a.forEach((p,i)=>{gs[i<2*m?i%m:Math.floor(Math.random()*m)]*=p;});
-    const mx=Math.max.apply(null,gs); if(mx<bm){bm=mx;best=gs;}
+function doughFace(){                             // 몸에 적힌 수(길면 여러 줄)와 몸 크기
+  const D=S.dough,B=D.B, p=fmtN(D.V).split(','), rows=p.length>6?3:p.length>4?2:1, per=Math.ceil(p.length/rows), L=[];
+  for(let i=0;i<p.length;i+=per) L.push(p.slice(i,i+per).join(',')+(i+per<p.length?',':''));
+  B.r=Math.min(124,66+10*rows+1.4*String(D.V).length); B.el.style.width=B.el.style.height=2*B.r+'px';
+  const fs=rows>2?11.5:rows>1?12.5:14.5, lh=fs*1.16, y0=86-(rows-1)*lh;
+  B.nm.setAttribute('font-size',fs); B.nm.innerHTML=L.map((t,i)=>'<tspan x="50" y="'+(y0+i*lh).toFixed(1)+'">'+t+'</tspan>').join('');
+}
+const DOUGH_NEXT=[null,{m:5,lo:28},{m:3,lo:36}], DOUGH_HI=108, DOUGH_EAT=[2,2,3,3,5,7];   // 1·2번째로 뭉친 뒤: 덩이 수, 덩이의 가장 작은 수 · 가장 큰 수 · 주워 먹는 소인수
+function dPart(f,wave,un){                        // 남은 소인수를 m덩이로 나누고, lo보다 작은 덩이에는 소인수를 더함 (= 재료를 주워 먹음). 연장전에서는 먹지 않음
+  const c=DOUGH_NEXT[wave]||{m:un,lo:0}, sf=f.slice().sort((a,b)=>b-a);
+  for(let t=0;t<900;t++){
+    const m=c.m+Math.floor(t/300), gs=[]; for(let i=0;i<m;i++) gs.push(1);
+    let ok=true;
+    for(const p of sf){                           // 큰 소인수부터, 아직 작은 덩이 셋 중 하나에 넣음
+      const o=gs.map((v,i)=>i).filter(i=>gs[i]*p<=DOUGH_HI).sort((a,b)=>gs[a]-gs[b]).slice(0,3);
+      if(!o.length){ok=false;break;} gs[o[Math.floor(Math.random()*o.length)]]*=p;
+    }
+    for(let i=0;ok&&i<m;i++) while(gs[i]<c.lo){const e=DOUGH_EAT.filter(p=>gs[i]*p<=DOUGH_HI); gs[i]*=e[Math.floor(Math.random()*e.length)];}
+    if(ok&&gs.every(v=>v>3&&!isPrime(v))&&(t>250||new Set(gs).size===m)&&bprod(gs)<=DOUGH_N) return gs;
   }
-  return best.sort((a,b)=>a-b);
+  return un?shuffle(S.dough.last):f;              // 나눌 수 없으면 남은 덩이 그대로
 }
 function doughSplit(){
-  const D=S.dough,B=D.B, parts=D.wave===0?DOUGH_W1.slice():dPart(D.V);
+  const D=S.dough,B=D.B, parts=shuffle(D.F);
   D.wave++; D.ph='split'; D.t=DOUGH_WIN; D.gs=[];
   B.el.classList.remove('dshake'); crumbs(B,26);
   B.leaving=true; B.el.style.display='none'; dRect(false);
@@ -2059,26 +2315,35 @@ function doughSplit(){
     const g={v0:v,kind:'dough',t0:null,miss:0,done:false}, an=i*6.283/parts.length+rnd(-.3,.3);
     const q=wallPt({x:B.x+Math.cos(an)*(B.r+80),y:B.y+Math.sin(an)*(B.r*.8+60)});
     const rm=ROOMS[(i+1)%ROOMS.length], rx=rm.x+ROOM_W/2-q.x, ry=rm.y+FH/2-q.y, rd=Math.hypot(rx,ry)||1;   // 덩이마다 다른 방으로 빠르게 흩어짐
-    g.wx=rx/rd; g.wy=ry/rd; g.ws=190; g.wt=6;
+    g.wx=rx/rd; g.wy=ry/rd; g.ws=DOUGH_V.out; g.wt=5;
     mkCr({v:v,x:q.x,y:q.y,ti:0,kind:'dough',g:g}); D.gs.push(g);
   });
   sepCr(); setHud2();
-  toast('🍞 반죽이 '+parts.length+'덩이로 분열! '+parts.join(' · '),'bad');
-  say(D.wave===1?'반죽이 갈라졌다! 덩이마다 소수가 될 때까지 쪼개라. 시간 안에 못 끝내면 도로 뭉친다!':'또 갈라졌다! 이번엔 남은 수를 새로 나눈 덩이들이다. 놓치지 마라!',6500);
+  toast('🍞 반죽이 '+parts.length+'덩이로 분열!','bad');
+  say(D.wave===1?'반죽이 갈라졌다! 엄청 빠르니 가까운 녀석부터 쪼개라. 먼저 세 덩이를 없애라!':D.wave===2?'또 갈라졌다! 재료를 주워 먹어 여전히 크다. 이번에도 세 덩이를 없애라!':'이번이 기회다! 남은 덩이를 전부 없애면 끝이다!',6500);
+}
+function doughGather(early){                      // 남은 덩이가 반죽 자리로 빨려 들어감 → 잠시 뒤 doughFuse
+  const D=S.dough,B=D.B; D.ph='gather'; D.t=1; D.early=early;
+  S.cr.forEach(c=>{ if(c.g.kind==='dough'&&!c.g.done&&!c.leaving){c.fz=true;c.tx=B.x;c.ty=B.y;} });
+  if(S.target&&S.target.g.kind==='dough') S.target=null;
+  toast(early?'💪 '+DOUGH_NEED+'덩이를 없앴다! 남은 덩이가 도로 뭉친다!':'⏱ 시간 초과! 남은 덩이가 도로 뭉친다!',early?'ok':'bad'); setHud2();
 }
 function doughFuse(){
   const D=S.dough,B=D.B, un=D.gs.filter(g=>!g.done);
-  let V=1; un.forEach(g=>{V*=g.v0; S.cr.filter(c=>c.g===g).forEach(c=>remove(c));});
-  D.V=V; D.ph='pre'; D.t=DOUGH_PRE2; D.gs=[];
+  un.forEach(g=>{S.cr.filter(c=>c.g===g).forEach(c=>remove(c));});
+  D.last=un.map(g=>g.v0); D.F=dPart([].concat.apply([],D.last.map(facs)),D.wave,un.length); D.V=bprod(D.F);      // F: 다음에 갈라질 덩이들
+  D.ph='pre'; D.t=DOUGH_PRE2; D.gs=[];
   B.leaving=false; B.el.style.display=''; B.el.classList.add('pop'); setTimeout(()=>B.el.classList.remove('pop'),500);
-  B.nm.textContent=fmtN(V); dRect(true); wallPush(S.chef,14);
-  toast('😈 반죽이 다시 뭉쳤어요! 남은 수 '+fmtN(V),'bad');
-  say('놓쳤구나! 덩이가 도로 뭉쳤다. 곧 또 갈라질 테니 이번엔 놓치지 마라!',6000);
+  doughFace(); dRect(true); wallPush(S.chef,14);
+  toast(D.wave<DOUGH_PH?'😈 재료를 주워 먹고 다시 뭉쳤어요!':'😈 반죽이 다시 뭉쳤어요!','bad');
+  say(D.early?'잘했다! 그런데 저 녀석, 뭉치면서 재료를 주워 먹었다. 다시 갈라질 때를 노려라!':'덩이가 도로 뭉쳤다! 곧 또 갈라지니 가까이에서 준비해라!',6000);
   setHud2();
 }
 function doughDone(){
   const D=S.dough; if(!D||S.win) return;
-  if(D.gs.every(g=>g.done)){
+  const left=D.gs.filter(g=>!g.done).length;
+  if(D.wave<DOUGH_PH&&D.gs.length-left>=DOUGH_NEED) doughGather(true);
+  else if(!left){
     S.win=true; S.winT=2.4; crumbs(D.B,30);
     toast('🍞 반죽을 모두 소인수분해! STAGE CLEAR!','ok'); say(STG.clear,6000);
   }
@@ -2090,7 +2355,8 @@ function doughStep(dt){
   if(D.ph==='pre'){
     const sk=D.t<=3; if(sk!==D.shake){D.shake=sk;D.B.el.classList.toggle('dshake',sk);}
     if(D.t<=0) doughSplit();
-  }else if(D.t<=0&&!S.pend){ D.t=0; doughFuse(); }
+  }else if(D.ph==='gather'){ if(D.t<=0) doughFuse(); }
+  else if(D.t<=0&&!S.pend){ D.t=0; doughGather(false); }
 }
 
 /* ===== STAGE 9: 소수 만두 대왕 (방패 카드 판별 → 소인수 입력) ===== */
@@ -2258,7 +2524,7 @@ function updHud(){
     [2,3,5,7].forEach(p=>{
       const st=S.stack[p]||0, am=S.ammo[p]||0;
       let pips=''; for(let i=0;i<STACK_N;i++) pips+='<i'+(i<st?' class="f"':'')+'></i>';
-      h+='<button class="ac amo p'+p+(am?' ready':'')+'" data-p="'+p+'" aria-label="소수 탄환 '+p+', '+am+'개"><b class="amn">'+p+'</b><span class="amt">'+(am?'<em>탄환 ×'+am+'</em><small><kbd>'+p+'</kbd> 키로 던지기!</small>':'<span class="amp">'+pips+'</span><small>조각 '+st+' / '+STACK_N+'</small>')+'</span>'+(am?'<span class="amp mini">'+pips+'</span>':'')+'</button>';
+      h+='<button class="ac amo p'+p+(am?' ready':'')+'" data-p="'+p+'" aria-label="소수 탄환 '+p+', '+am+'개"><b class="amn">'+p+'</b><span class="amt">'+(am?'<em>탄환 ×'+am+'</em><small>'+(TM?'눌러서 던지기!':'<kbd>'+p+'</kbd> 키로 던지기!')+'</small>':'<span class="amp">'+pips+'</span><small>조각 '+st+' / '+STACK_N+'</small>')+'</span>'+(am?'<span class="amp mini">'+pips+'</span>':'')+'</button>';
     });
     h+='</div>';
   }else if(S.dump){                               // 9단계: 대왕의 숫자 · 페이즈 · 방패/공격 상태
@@ -2270,19 +2536,20 @@ function updHud(){
     else h+='<span class="qc"><b>방패 준비 중…</b></span>';
   }else if(S.dough){                              // 6단계: 반죽의 숫자 · 분열까지 / 합체까지 남은 시간 · 덩이 목록
     const D=S.dough;
-    h+='<span class="bt">🍞 분열하는 반죽 <b>'+fmtN(dRem())+'</b></span>';
-    if(D.ph==='pre') h+='<span class="qc on"><b>⚠ '+Math.ceil(Math.max(0,D.t))+'초 뒤 분열!</b>'+(D.wave?' <small>('+(D.wave+1)+'번째)</small>':'')+'</span>';
+    h+='<span class="bt">🍞 <b class="dn">'+fmtN(dRem())+'</b></span>';
+    const pn=D.ph==='pre'?D.wave+1:D.wave, pt='페이즈 '+Math.min(pn,DOUGH_PH)+' / '+DOUGH_PH+(pn>DOUGH_PH?' (연장전)':'');
+    if(D.ph==='gather') h+='<span class="qc on"><b>'+pt+'</b> <small>😱 도로 뭉치는 중…</small></span>';
+    else if(D.ph==='pre') h+='<span class="qc on"><b>'+pt+'</b></span>';
     else{
-      const left=D.gs.filter(g=>!g.done).length;
-      h+='<span class="qc on"><b>덩이 '+left+' / '+D.gs.length+' 남음</b> <small>⏳ '+Math.ceil(Math.max(0,D.t))+'초 안에 못 끝내면 도로 뭉쳐요</small></span>';
-      D.gs.forEach(g=>{h+='<span class="qc '+(g.done?'done':'lock')+'"><b>'+fmtN(g.v0)+'</b></span>';});
+      h+='<span class="qc on"><b>'+pt+' · '+(D.wave<DOUGH_PH?DOUGH_NEED+'덩이를 없애라!':'모두 없애라!')+'</b> <small>⏳ '+Math.ceil(Math.max(0,D.t))+'초 뒤 뭉쳐요</small></span>';
+      D.gs.forEach(g=>{h+='<span class="qc dg '+(g.done?'done':'lock')+'"><b>'+fmtN(g.v0)+'</b></span>';});
     }
   }else if(STG.q){                                // 1·2단계: 지금 의뢰와 다음 의뢰
     const L=STG.q.length, q=qCur(), nx=STG.q[S.qi+1];
     if(q){
       const now=!S.qOn?0:q.k==='combo'?Math.min(S.combo,q.n):S.qp, left=!S.qOn;
       h+='<div class="qbig'+(S.qOn&&S.el-S.qT<4?' fresh':'')+'"><span class="qno">의뢰<b>'+(S.qi+1)+'/'+L+'</b></span>'
-        +'<div class="qmain"><b class="qtt">'+q.t+'</b><span class="qpg"><i style="width:'+Math.min(100,now/q.n*100)+'%"></i></span></div>'
+        +'<div class="qmain"><span class="qtr"><b class="qtt">'+q.t+'</b>'+(q.ex?'<span class="qex"><em>예시</em>'+q.ex[0]+' = <span class="exe">'+exEq(q.ex[2])+'</span> 처럼 한 번에!</span>':'')+'</span><span class="qpg"><i style="width:'+Math.min(100,now/q.n*100)+'%"></i></span></div>'
         +'<span class="qct">'+(left?'⏳ '+fmtT(Math.max(0,q.at-S.el)):now+'<small> / '+q.n+'</small>')+'</span>'
         +(q.rw?'<span class="qrw">⏱ +'+q.rw+'초</span>':'')+'</div>';
       if(nx) h+='<span class="qnext"><small>다음 의뢰</small>'+nx.t+'</span>';
@@ -2315,6 +2582,7 @@ function swingKey(){                              // 키보드 자동 조준: �
     else if(d<bd){b=c;bd=d;}
   });
   const t=b||bp;
+  if(TM&&b){swing(S.arm?'rose':'cut',Math.atan2(b.y-S.chef.y,b.x-S.chef.x),b);return;}      // 터치 모드의 칼질 버튼은 닿는 거리의 합성수 쪽으로 휘두름
   swing(S.arm?'rose':'cut',undefined,null);   // 자동 조준 없이 화살표 방향으로만 휘두름
 }
 function step(dt){
@@ -2324,11 +2592,12 @@ function step(dt){
   S.cool=Math.max(0,S.cool-dt);
   if(S.target&&(S.cr.indexOf(S.target)<0||S.target.leaving)) S.target=null;
   if(!S.pend){
-    const dx=(k.r?1:0)-(k.l?1:0), dy=(k.d?1:0)-(k.u?1:0);
+    let dx=(k.r?1:0)-(k.l?1:0), dy=(k.d?1:0)-(k.u?1:0), js=1;
+    if(!dx&&!dy&&S.joy){dx=S.joy.x;dy=S.joy.y;js=clamp(Math.hypot(dx,dy)/.6,.35,1);}      // 조이스틱: 살짝 밀면 천천히
     let gx=null, gy=null;
     if(dx||dy){
       const m=Math.hypot(dx,dy);
-      C.x+=dx/m*sp*dt; C.y+=dy/m*sp*dt; S.go=null; S.target=null; moving=true;
+      C.x+=dx/m*sp*js*dt; C.y+=dy/m*sp*js*dt; S.go=null; S.target=null; moving=true;
       if(!S.sw) S.face=Math.atan2(dy,dx);
     }else if(S.target){gx=S.target.x;gy=S.target.y;}
     else if(S.go){gx=S.go.x;gy=S.go.y;}
@@ -2350,11 +2619,13 @@ function step(dt){
   chefEl.classList.toggle('mv',moving);
   chefEl.classList.toggle('sw',!!S.sw);
   if(moving||S.sw){ const cx=Math.cos(S.face); if(Math.abs(cx)>.12) S._dir=cx<0?-1:1; }
-  chefEl.style.setProperty('--dir',S._dir||1); chefEl.style.setProperty('--tilt',(Math.sin(S.face)*(S._dir||1)*9).toFixed(1)+'deg');
+  const di=S._dir||1, tl=(Math.sin(S.face)*di*9).toFixed(1)+'deg';
+  if(chefEl._d!==di){chefEl._d=di; chefEl.style.setProperty('--dir',di);} if(chefEl._t!==tl){chefEl._t=tl; chefEl.style.setProperty('--tilt',tl);}
   chefEl.style.transform='translate('+C.x+'px,'+(C.y+10)+'px)';
   chefEl.style.zIndex=Math.floor(C.y);
-  reachEl.style.cssText='width:'+2*reach+'px;height:'+2*reach+'px;transform:translate('+(C.x-reach)+'px,'+(C.y-reach)+'px)';
-  kg.setAttribute('transform','translate('+C.x+' '+C.y+')');
+  if(reachEl._r!==reach){reachEl._r=reach; reachEl.style.width=reachEl.style.height=2*reach+'px';}
+  reachEl.style.transform='translate('+(C.x-reach).toFixed(1)+'px,'+(C.y-reach).toFixed(1)+'px)';
+  kg.ownerSVGElement.style.transform='translate('+C.x.toFixed(1)+'px,'+C.y.toFixed(1)+'px)';
   if(S.sw){
     const w=S.sw;
     w.t+=dt;
@@ -2398,7 +2669,7 @@ function step(dt){
   grp.forEach((a,g)=>{
     let sx=0, sy=0; a.forEach(c=>{sx+=c.x;sy+=c.y;}); g.cx=sx/a.length; g.cy=sy/a.length;
     g.wt=(g.wt||0)-dt;                            // 어슬렁거리는 방향도 무리가 함께 정함
-    if(g.wt<=0){const an=Math.random()*6.283;g.wx=Math.cos(an);g.wy=Math.sin(an);g.wt=rnd(1,3.5);g.ws=g.kind==='dough'?rnd(70,120):Math.random()<.35?0:rnd(25,55);}
+    if(g.wt<=0){const an=Math.random()*6.283;g.wx=Math.cos(an);g.wy=Math.sin(an);g.wt=rnd(1,3.5);g.ws=g.kind==='dough'?rnd(DOUGH_V.w0,DOUGH_V.w1):Math.random()<.35?0:rnd(25,55);}
   });
   const fm=1-.1*lv('slow');
   const flee=new Set(Array.from(grp.keys()).map(g=>({g:g,d:Math.hypot(g.cx-C.x,g.cy-C.y)})).sort((a,b)=>a.d-b.d).slice(0,2).map(o=>o.g));   // 가까운 두 무리만 도망 (모두 한꺼번에 구석으로 몰리지 않게)
@@ -2410,7 +2681,7 @@ function step(dt){
       const g=c.g, mem=grp.get(g)||[c];
       const dx=c.x-C.x, dy=c.y-C.y, d=Math.hypot(dx,dy)||1;
       let ax=0, ay=0, s=0;
-      if(d<FLEE+c.r&&(flee.has(g)||c.kind==='gold'||c.kind==='dough')){ax=dx/d;ay=dy/d;s=(c.kind==='gold'?190:c.kind==='boss'?85:c.kind==='dough'?185:115)*fm;const ed=escDir(c,ax,ay);ax=ed[0];ay=ed[1];}
+      if(d<FLEE+c.r&&(flee.has(g)||c.kind==='gold'||c.kind==='dough')){ax=dx/d;ay=dy/d;s=(c.kind==='gold'?190:c.kind==='boss'?85:c.kind==='dough'?(c.home?DOUGH_V.cut:DOUGH_V.flee):115)*fm;const ed=escDir(c,ax,ay);ax=ed[0];ay=ed[1];}
       else{ax=g.wx||0; ay=g.wy||0; s=g.ws||0;}
       if(c.home){const hx=c.home.x-c.x, hy=c.home.y-c.y, hd=Math.hypot(hx,hy);if(hd>c.leash){ax=hx/hd;ay=hy/hd;s=Math.max(s,70);}}
       let tx=ax*s, ty=ay*s;
@@ -2444,17 +2715,18 @@ function step(dt){
       const m=Math.hypot(c.vx,c.vy)>22;
       if(m!==c.mv){c.mv=m;c.el.classList.toggle('mv',m);}
     }
-    c.el.style.transform='translate('+(c.x-c.r)+'px,'+(c.y-c.r)+'px)';
-    c.el.style.zIndex=c.inp?3000:(c.kind==='mboss'&&(S.dump&&S.dump.state==='open'||S.win))?2550:Math.floor(c.y);   // 입력칸은 항상 맨 위(요리사에 안 가려짐)
+    const zi=c.inp?3000:(c.kind==='mboss'&&(S.dump&&S.dump.state==='open'||S.win))?2550:Math.floor(c.y);   // 입력칸은 항상 맨 위(요리사에 안 가려짐)
+    if(zi!==c._z){c._z=zi; c.el.style.zIndex=zi;}
   });
   sepCr();
-  const vw=board.clientWidth, vh=board.clientHeight, LC=Math.min(1,dt*8);
+  const vw=VW, vh=VH, LC=Math.min(1,dt*8);
   const PD=S.pend?300:0;                                           // 입력 중엔 가장자리 밖까지 카메라 이동 허용
   const fx=S.pend?(S.pend.fx!==undefined?S.pend.fx:S.pend.par.x):C.x, fy=S.pend?(S.pend.fy!==undefined?S.pend.fy:S.pend.par.y)+70:C.y;   // 입력 중엔 재료를 화면 가운데 위쪽에
   const dv=S.dump&&(S.dump.state==='open'||S.win)?S.dump.B:null;          // 공격 시간에는 요리사 대신 대왕을 비춤
   S.cam.x+=(clamp((dv?dv.x:fx)-vw/2,-PD,Math.max(0,WW-vw)+PD)-S.cam.x)*LC;
   S.cam.y+=(clamp((dv?dv.y:fy)-vh/2,-PD,Math.max(0,WH-vh)+PD)-S.cam.y)*LC;
   world.style.transform='translate('+(-S.cam.x)+'px,'+(-S.cam.y)+'px)';
+  drawCr();
 }
 function escDir(c,ax,ay){                          // 도망갈 앞이 벽·가구로 막혀 있으면 벽을 따라 비껴가도록 방향을 돌림
   const L=c.r+80, base=Math.atan2(ay,ax), sg=c.id%2?1:-1, offs=[0,.8*sg,-.8*sg,1.6*sg,-1.6*sg,2.4*sg,-2.4*sg];
@@ -2484,12 +2756,25 @@ function sepCr(){                                  // 모든 재료끼리 겹침
     }
     A.forEach(c=>{if(!c.fz) wallPush(c,c.r*.82);});
   }
-  A.forEach(c=>{c.el.style.transform='translate('+(c.x-c.r)+'px,'+(c.y-c.r)+'px)';});
 }
+let VW=0, VH=0;                                    // 게임판 크기: 매 프레임 재지 않고 바뀔 때만 잼
+function boardSize(){VW=board.clientWidth; VH=board.clientHeight;}
+boardSize(); if(window.ResizeObserver) new ResizeObserver(boardSize).observe(board); else window.addEventListener('resize',boardSize);
+function drawCr(){                                 // 화면 근처의 재료만 그림 (화면 밖 재료는 숨겨서 그리기·애니메이션을 쉼)
+  const x0=S.cam.x-90, y0=S.cam.y-90, x1=S.cam.x+VW+90, y1=S.cam.y+VH+90;
+  S.cr.forEach(c=>{
+    const v=!!c.inp||(c.x+c.r>x0&&c.x-c.r<x1&&c.y+c.r>y0&&c.y-c.r<y1);
+    if(v!==(c._v!==false)){c._v=v; c.el.classList.toggle('off',!v);}
+    if(!v) return;
+    const t='translate('+(c.x-c.r).toFixed(1)+'px,'+(c.y-c.r).toFixed(1)+'px)'; if(t!==c._t){c._t=t; c.el.style.transform=t;}
+  });
+}
+const setT=(e,t)=>{t=String(t); if(e._x!==t){e._x=t; e.textContent=t;}};      // 글자가 바뀔 때만 고침
+const setW=(e,k,v)=>{v=v.toFixed(1)+'%'; if(e['_'+k]!==v){e['_'+k]=v; e.style[k]=v;}};
 let miniBase=null;
 const MH=104;
 function mkMiniBase(){
-  const cv=document.createElement('canvas'); cv.width=132; cv.height=MH; const g=cv.getContext('2d'), sx=132/WW, sy=MH/WH;
+  const cv=document.createElement('canvas'); cv.width=336; cv.height=264; const g=cv.getContext('2d'), sx=132/WW, sy=MH/WH; g.scale(336/132,264/MH);
   g.fillStyle='#8d8a7c'; g.fillRect(0,0,132,MH);
   g.fillStyle='#d7cfb8'; g.fillRect(VX*sx,130*sy,CW*sx,(WH-170)*sy); g.fillRect(40*sx,HY*sy,(WW-80)*sx,CW*sy);
   const col={kit:'#e3b98a',fri:'#bfe3f5',fur:'#d98866',wash:'#8fcfc9'};
@@ -2499,10 +2784,20 @@ function mkMiniBase(){
   g.fillStyle='rgba(60,40,25,.45)'; for(let i=RECTS.nWall;i<RECTS.length;i++){const o=RECTS[i]; if(o.bossRect||o.dr) continue; g.fillRect(o.x*sx,o.y*sy,o.w*sx,o.h*sy);}
   return cv;
 }
+function mkMiniName(){                             // 방 이름은 재료 점보다 위, 요리사 점보다 아래에 그림
+  const cv=document.createElement('canvas'); cv.width=336; cv.height=264; const g=cv.getContext('2d'), sx=132/WW, sy=MH/WH; g.scale(336/132,264/MH);
+  g.font='400 14px "PrimeRound","Jua",system-ui,sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.lineJoin='round';
+  ROOMS.forEach(r=>{const shut=STG.rooms.indexOf(r.id)<0, t=r.sn||r.name, x=(r.x+ROOM_W/2)*sx, y=(r.y+FH*(r.y<600?.2:.86))*sy;
+    g.lineWidth=3.5; g.strokeStyle=shut?'rgba(20,24,34,.8)':'#fff'; g.strokeText(t,x,y); g.fillStyle=shut?'#b9bfc6':'#1b3a4b'; g.fillText(t,x,y);});
+  return cv;
+}
+let miniT=0, miniName=null;
 function mini(){
+  const nw=performance.now(); if(nw-miniT<90) return; miniT=nw;      // 미니맵은 1초에 11번이면 충분
   const sx=132/WW, sy=MH/WH;
-  if(!miniBase) miniBase=mkMiniBase();
-  mx.clearRect(0,0,132,MH); mx.drawImage(miniBase,0,0);
+  mx.setTransform(336/132,0,0,264/MH,0,0);
+  if(!miniBase){miniBase=mkMiniBase(); miniName=mkMiniName();}
+  mx.clearRect(0,0,132,MH); mx.drawImage(miniBase,0,0,132,MH);
   S.cr.forEach(c=>{
     if(c.leaving) return;
     const bg=c.g.kind==='boss';
@@ -2512,26 +2807,28 @@ function mini(){
   });
   S.items.forEach(it=>{mx.fillStyle=it.type==='bomb'?'#ff6b00':'#00a8e8';mx.strokeStyle='#1b3a4b';mx.lineWidth=1.2;mx.beginPath();mx.arc(it.x*sx,it.y*sy,4,0,6.283);mx.fill();mx.stroke();});
   mx.strokeStyle='#1b3a4b'; mx.lineWidth=1.5;
-  mx.strokeRect(S.cam.x*sx,S.cam.y*sy,board.clientWidth*sx,board.clientHeight*sy);
+  mx.strokeRect(S.cam.x*sx,S.cam.y*sy,VW*sx,VH*sy); mx.drawImage(miniName,0,0,132,MH);
   mx.fillStyle='#1b3a4b'; mx.beginPath(); mx.arc(S.chef.x*sx,S.chef.y*sy,3.5,0,6.283); mx.fill();
 }
 function hud(dt){
   const df=S.coins-S.coinD;
   S.coinD=Math.abs(df)<.5?S.coins:S.coinD+df*Math.min(1,dt*9);   // 코인 카운트업
-  $('coin').textContent=Math.round(S.coinD).toLocaleString();
-  $('left').textContent=fmtT(S.left);
-  $('combo').textContent=S.combo; $('cbCard').classList.toggle('hot',S.combo>=COMBO_N);
+  setT($('coin'),Math.round(S.coinD).toLocaleString());
+  setT($('left'),fmtT(S.left));
+  setT($('combo'),S.combo); $('cbCard').classList.toggle('hot',S.combo>=COMBO_N);
   const cbk=Math.floor(S.combo/COMBO_N)+1, cbl=(COMBO_N-S.combo%COMBO_N)+'콤보 더 → '+(cbk%2?'⏱ +'+COMBO_SEC+'초':'🎁 아이템'); if($('cbL').textContent!==cbl) $('cbL').textContent=cbl;
-  $('cbG').firstChild.style.width=(S.combo?Math.max(0,S.cbT/cbMax()*100):0)+'%';
-  if(STG.q) $('qProg').textContent=Math.min(S.qi,STG.q.length)+' / '+STG.q.length;
-  else if(S.dough&&S.dough.gs.length){const D=S.dough; $('qProg').textContent=D.gs.filter(g=>g.done).length+' / '+D.gs.length;}
-  else if(S.dough) $('qProg').textContent='– / –';
-  const f=$('tf'); f.style.width=Math.min(100,S.left/STG.time*100)+'%'; f.className=S.left<=20?'low':''; $('tic').style.left=f.style.width; $('tic').className=f.className;
+  setW($('cbG').firstChild,'width',S.combo?Math.max(0,S.cbT/cbMax()*100):0);
+  if(STG.q) setT($('qProg'),Math.min(S.qi,STG.q.length)+' / '+STG.q.length);
+  else if(S.dough&&S.dough.gs.length){const D=S.dough; setT($('qProg'),D.gs.filter(g=>g.done).length+' / '+(D.wave<DOUGH_PH?DOUGH_NEED:D.gs.length));}
+  else if(S.dough) setT($('qProg'),'– / –');
+  const f=$('tf'), lw=Math.min(100,S.left/STG.time*100), lc=S.left<=20?'low':''; setW(f,'width',lw); setW($('tic'),'left',lw); if(f.className!==lc){f.className=lc; $('tic').className=lc;}
   const rush=S.run&&S.left<=20; board.classList.toggle('rush',rush); $('left').classList.toggle('rushn',rush);
   if(rush&&!S.rushed){S.rushed=true;toast('🔥 러시 아워! 마지막 20초!','bad');}
   const nd=need(S.lvl);
-  $('lvl').textContent='Lv.'+S.lvl; $('xf').style.width=Math.min(100,S.xp/nd*100)+'%'; $('xpt').textContent=Math.floor(S.xp)+' / '+nd;
+  setT($('lvl'),'Lv.'+S.lvl); setW($('xf'),'width',Math.min(100,S.xp/nd*100)); setT($('xpt'),Math.floor(S.xp)+' / '+nd);
   updHud(); updHearts();
+  const dc=S.dough&&S.dough.ph==='pre'&&!S.win?Math.ceil(Math.max(0,S.dough.t)):0, de=$('dcount');       // 6단계: 분열까지 남은 시간을 게임 화면에 크게
+  if(de._n!==dc){de._n=dc; de.className=dc?'show'+(dc<=3?' hot':''):''; if(dc) de.innerHTML='<b>'+dc+'</b>초 뒤 분열!';}
   const wb=$('wiseBtn'); if(wb&&S.wise>0) wb.style.setProperty('--w',(S.wise/WISE_T*100).toFixed(1)+'%');
 }
 function tick(now){
@@ -2545,7 +2842,7 @@ function tick(now){
   if(S.lvQ>0&&!S.pend&&!S.win){openLvl();hud(dt);requestAnimationFrame(tick);return;}
   if(S.win){S.winT-=dt; if(S.winT<=0){hud(dt);end(true);return;}}     // 클리어 연출 1.5초 뒤 결과 화면
   else{S.left-=dt; if(S.left<=0){S.left=0;hud(dt);end(false,'제한시간이 끝났다');return;}}
-  comboStep(dt); bossStep(dt); doughStep(dt); dumpStep(dt); step(dt); itemsStep(dt); questStep(dt); shotsStep(dt); hud(dt); mini();
+  comboStep(dt); bossStep(dt); doughStep(dt); dumpStep(dt); step(dt); itemsStep(dt); questStep(dt); questStock(dt); shotsStep(dt); hud(dt); updPad(); mini();
   requestAnimationFrame(tick);
 }
 function updHearts(){
@@ -2641,15 +2938,15 @@ function rollPerks(){
 }
 function renderLvl(){
   $('lvT').textContent='LEVEL UP! Lv.'+(S.lvl-S.lvQ+1);
-  $('lvS').textContent='능력을 하나 골라요 (1 · 2 · 3)'+(S.lvQ>1?' · 대기 중인 레벨업 '+(S.lvQ-1)+'번':'');
+  $('lvS').textContent='능력을 하나 골라요'+(S.lvQ>1?' · 대기 중인 레벨업 '+(S.lvQ-1)+'번':'');
   $('picks').innerHTML=S.opts.map((p,i)=>{
     const l=lv(p.id), r=p.rar||0, n=Math.max(1,Math.min(1+r,p.max-l));
-    return '<button class="card pk r'+r+'" data-i="'+i+'"><span class="hk">'+(i+1)+'</span>'+(r?'<span class="rb">'+RN[r]+'</span>':'')+(r===2?'<span class="spk s1">✦</span><span class="spk s2">✦</span><span class="spk s3">✦</span>':'')+'<span class="pic">'+ICO[p.id]+'</span><span class="pt"><b>'+p.n+'</b><span class="lvv">'+(l?'Lv.'+l+' → Lv.'+(l+n):(n>1?'NEW! Lv.'+n:'NEW!'))+'</span><span class="ds">'+p.d+'</span></span></button>';
+    return '<button class="card pk r'+r+'" data-i="'+i+'"><span class="hk">'+(i+1)+'<small>키</small></span>'+(r?'<span class="rb">'+RN[r]+'</span>':'')+(r===2?'<span class="spk s1">✦</span><span class="spk s2">✦</span><span class="spk s3">✦</span>':'')+'<span class="pic">'+ICO[p.id]+'</span><span class="pt"><b>'+p.n+'</b><span class="lvv">'+(l?'Lv.'+l+' → Lv.'+(l+n):(n>1?'NEW! Lv.'+n:'NEW!'))+'</span><span class="ds">'+p.d+'</span></span></button>';
   }).join('');
-  const r=$('rrBtn'); r.innerHTML='🔄 다시 뽑기 ×'+S.rr+'<span class="hk">R</span>'; r.disabled=S.rr<=0; updLvT();
+  const r=$('rrBtn'); r.innerHTML='🔄 다시 뽑기 ×'+S.rr+'<span class="hk">R<small>키</small></span>'; r.disabled=S.rr<=0; updLvT();
 }
 function openLvl(){
-  S.keys={}; S.down=false; S.go=null; S.target=null; chefEl.classList.remove('mv');
+  S.keys={}; S.joy=null; S.down=false; S.go=null; S.target=null; chefEl.classList.remove('mv');
   if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
   S.opts=[]; rollPerks();
   if(!S.opts.length){S.lvQ=0; S.left+=10; toast('모든 능력을 다 모았어요! 보너스 +10초','ok'); return;}   // 더 고를 능력이 없을 때
@@ -2729,12 +3026,13 @@ function qDone(){
   }else toast('📜 의뢰 완료!'+(q.rw?' 시간 +'+q.rw+'초':''),'ok');
 }
 let qbT=null;
+const exEq=a=>a.map(x=>'<i>'+x+'</i>').join('<u>×</u>');      // 원샷 예시 식: 숫자마다 칸 하나
 function questBanner(q){                           // 새 의뢰가 오면 화면 위쪽에 크게 알려줌 (약 3초, 조작은 막지 않음)
   const el=$('qban'); clearTimeout(qbT);
   if(!q){el.className='';return;}
-  el.innerHTML='<small>'+(S.qi?'✅ 완료! 다음 의뢰 ':'📜 새 의뢰 ')+(S.qi+1)+' / '+STG.q.length+(q.rw?' · 끝내면 ⏱ +'+q.rw+'초':' · 마지막 의뢰!')+'</small><b>'+q.t+'</b>';
+  el.innerHTML='<small>'+(S.qi?'✅ 완료! 다음 의뢰 ':'📜 새 의뢰 ')+(S.qi+1)+' / '+STG.q.length+(!S.qi?' · 의뢰 '+STG.q.length+'개를 모두 끝내면 클리어!':q.rw?' · 끝내면 ⏱ +'+q.rw+'초':' · 마지막 의뢰!')+'</small><b>'+q.t+'</b>';
   el.className=''; void el.offsetWidth; el.className='show';
-  qbT=setTimeout(()=>{el.className='';},3200);
+  qbT=setTimeout(()=>{el.className='';},S.qi?3200:5000);
 }
 function questStep(dt){
   if(!STG.q||S.win) return;
@@ -2746,7 +3044,9 @@ function questStep(dt){
 
 /* ===== 스테이지: 방·문 열기, 시작 화면, 진행 저장 ===== */
 const DEV_UNLOCK_ALL=false;   // true: 모든 스테이지가 열린 실험용 · false: 직전 단계를 클리어해야 열리는 학생용
-let selStg=1, unlocked=1, progress=1;
+let selStg=1, unlocked=1, progress=1, starRec={};
+const SK='primeKitchenStars';                    // 단계별로 가장 많이 받은 별 {단계: 1~3}
+try{const o=JSON.parse(localStorage.getItem(SK)||'{}'); for(let i=1;i<=LAST;i++){const v=o&&o[i]|0; if(v>=1&&v<=3) starRec[i]=v;}}catch(e){}
 const UK='primeKitchenStagesUnlocked';
 try{progress=Math.max(1,Math.min(LAST,parseInt(localStorage.getItem(UK),10)||1));}catch(e){}   // 실제 클리어 진행도(저장값)
 unlocked=DEV_UNLOCK_ALL?LAST:progress;
@@ -2798,11 +3098,11 @@ function openRec(){
 }
 function renderStart(){
   const n=selStg, G=STAGES[n];
-  $('wal').textContent=wallet.toLocaleString();
+  $('wal').textContent=wallet.toLocaleString(); $('shopNew').style.display=canUpg()?'':'none';
   $('stSel').innerHTML=STAGES.slice(1).map((G,j)=>{
     const i=j+1, lock=i>unlocked, bs=G.boss||G.dough||G.dump;      // 보스 스테이지(3·6·9)는 더 크고 색이 다른 박스
     return '<button class="ss'+(bs?' boss':'')+(i===n?' on':'')+'" data-s="'+i+'"'+(lock?' disabled':'')+(i===n?' aria-current="true"':'')+'>'
-      +(bs?'<em>BOSS</em>':'')+'<i>'+(lock?'🔒':G.ic)+'</i><b>'+i+'단계</b><small>'+G.name+'</small></button>';
+      +(lock?'':'<span class="sst" role="img" aria-label="별 '+(starRec[i]|0)+'개">'+[1,2,3].map(k=>'<u'+(k<=(starRec[i]|0)?' class="on"':'')+'>★</u>').join('')+'</span>')+(bs?'<em>BOSS</em>':'')+'<i>'+(lock?'🔒':G.ic)+'</i><b>'+i+'단계</b><small>'+G.name+'</small></button>';
   }).join('<span class="sarr">▶</span>');
   const on=$('stSel').querySelector('.on'); if(on) $('stSel').scrollLeft=on.offsetLeft-($('stSel').clientWidth-on.offsetWidth)/2;   // 좁은 화면: 고른 단계가 보이게
   $('stH').textContent='STAGE '+n+' · '+G.name+' '+G.ic;
@@ -2811,24 +3111,27 @@ function renderStart(){
   $('stQ').innerHTML='';   // 시작 전 '오늘의 의뢰' 안내는 숨김 (게임 중 의뢰 카드는 그대로)
   $('stNote').innerHTML=G.note;
   $('startBtn').textContent=(G.boss||G.dough||G.dump)?'도전 시작!':'영업 시작!';
+  fitStart();
 }
 function openStart(n){
   $('endModal').classList.remove('show'); selStg=n; renderStart();
-  $('startModal').classList.add('show'); $('startBtn').focus({preventScroll:true});
+  $('startModal').classList.add('show'); showTab('stage'); $('startBtn').focus({preventScroll:true});
 }
 function start(n){
   n=n||selStg; selStg=n; setupStage(n);
   S.run=true; S.coins=0; S.coinD=0; S.earned=0; S.combo=0; S.left=STG.time+10*ug('time'); S.roses=ROSE0+ug('rose'); S.cbT=0; S.arm=false;
-  S.sw=null; S.cool=0; S.af=0; S.face=1.57; S.up={}; S.done=0; S.cuts=0; S.miss=0; S.hist=[]; S.pend=null; S.go=null; S.target=null; S.down=false; S.keys={};
+  S.sw=null; S.cool=0; S.af=0; S.face=1.57; S.up={}; S.done=0; S.cuts=0; S.miss=0; S.hist=[]; S.pend=null; S.go=null; S.target=null; S.down=false; S.keys={}; S.joy=null;
   S.xp=0; S.lvl=1; S.lvQ=0; S.rr=1; S.pause=false; S.bestC=0; S.opts=[]; S.rushed=false; board.classList.remove('rush'); S.rcSum=0; S.rcN=0; $('rcSum').textContent='0'; $('rcN').textContent='0'; S._room=null;
   $('log').innerHTML=''; $('lvlModal').classList.remove('show');
   S.hearts=HMAX(); S.win=false; S.fail=false; S.winT=0; S.stack={}; S.ammo={}; S.shots=[]; S.boss=null; S.pool=STG.pool; S.clT=0;
-  S.el=0; S.qi=0; S.qp=0; S.qOn=false; S.qW=false; S.lvT=0; S.man=false; S.banked=false; $('pauseModal').classList.remove('show');
+  S.el=0; S.qi=0; S.qp=0; S.qOn=false; S.qW=false; S.lvT=0; S.man=false; S.shTip=''; S.banked=false; $('pauseModal').classList.remove('show');
   $('hearts')._t=null; $('qbar')._h=null; S.qT=0; questBanner(null);
   S.inv={bomb:ug('bag'),wise:ug('bag')}; S.wise=0; S.wz=0; S.items=[]; S.itT=10; world.classList.remove('wise');
   world.querySelectorAll('.cr,.fl,.sl,.item,.blast,.bul,.crumb').forEach(e=>e.remove());
-  S.cr=[]; S.chef.x=580; S.chef.y=460; S.cam.x=S.chef.x-board.clientWidth/2; S.cam.y=S.chef.y-board.clientHeight/2;
+  const r0=ROOMS.find(r=>r.id===STG.from)||ROOMS[0], p0=wallPt({x:r0.x+540,y:r0.y+330});   // 새 방이 열린 스테이지는 그 방에서 시작
+  S.cr=[]; S.chef.x=p0.x; S.chef.y=p0.y; S.cam.x=S.chef.x-board.clientWidth/2; S.cam.y=S.chef.y-board.clientHeight/2;
   $('startModal').classList.remove('show'); $('endModal').classList.remove('show');
+  $('stgN').textContent=n; $('stgT').textContent=STG.name;
   $('qLbl').textContent=STG.dough?'덩이':'의뢰'; $('heartCard').hidden=!STG.hearts; $('qCard').hidden=!!STG.hearts; $('cbCard').hidden=!!STG.dump;
   S.dough=null; S.dump=null; if(STG.boss) makeBoss(); else dropBoss();
   if(STG.dump) makeDump();
@@ -2858,6 +3161,7 @@ function end(win,why){
       sm='클리어 · 최고 콤보 '+G.starC+' 이상'+(S.bestC>=G.starC?' ✔':' ✘')+' · 시간 '+fmtT(G.starT)+' 이상 남김'+(S.left>=G.starT?' ✔':' ✘');
     }
   }
+  if(stars>(starRec[n]|0)){starRec[n]=stars; try{localStorage.setItem(SK,JSON.stringify(starRec));}catch(e){}}
   $('eT').textContent=win?'STAGE '+n+' CLEAR! '+G.ic:'STAGE '+n+' 실패…';
   $('eT').style.color=win?'var(--sea)':'var(--coral)';
   $('eMsg').textContent=(win?'주방장: '+G.clear:'주방장: '+why+'. 다시 도전해라, 신입!')+'  🪙 +'+gain.toLocaleString()+' 적립 (보유 '+wallet.toLocaleString()+')'+(canUpg()?' · 상점에서 주방 강화 가능!':'');
@@ -2876,6 +3180,7 @@ function end(win,why){
 let cm=null;                                      // 열려 있는 만화 {p:쪽 목록, i:지금 쪽, last:마지막 버튼 글자, done:끝나면 할 일, t:연 시각}
 function openTitle(){
   $('startModal').classList.remove('show'); $('tiArt').src=TITLE_ART;
+  let cv0='key'; try{const v=localStorage.getItem(CK); if(v){cv0=v; ctlSet=true;}}catch(e){} setCtl(cv0);
   $('title').classList.add('show'); $('tiGo').focus({preventScroll:true});
 }
 function openComic(pages,last,done){
@@ -2898,6 +3203,30 @@ function comicGo(d){
   const i=Math.max(0,cm.i+d); if(i!==cm.i){cm.i=i; drawComic();}
 }
 
+/* ===== 짧은 안내: 시작 만화 다음에 처음 한 번 (게임 방법 버튼으로 다시 볼 수 있음) ===== */
+const GK='primeKitchenGuide';
+let gd=null;                                      // {i:지금 쪽, done:끝나면 할 일}
+const scene=n=>{const e=document.querySelectorAll('#tut .scn')[n].cloneNode(true); e.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id')); return '<div class="tv '+(n?'tv-board':'tv-tile')+'">'+e.outerHTML+'</div>';};
+const GUIDE=[
+ {t:'의뢰를 모두 끝내면 클리어!',
+  v:()=>'<div class="gq"><div class="qbig"><span class="qno">의뢰<b>1/6</b></span><div class="qmain"><b class="qtt">재료 4개 완성</b><span class="qpg"><i style="width:50%"></i></span></div><span class="qct">2<small> / 4</small></span></div><div class="gst"><i class="ok">1</i><i class="ok">2</i><i class="ok">3</i><i>4</i><i>5</i><i>6</i><u>▶</u><b>🎉 클리어!</b></div></div>',
+  p:'화면 위쪽 <b>노란 칸</b>이 지금 할 의뢰예요.<br>제한시간 안에 <b>의뢰를 차례대로 모두</b> 끝내야 스테이지가 끝나요.'},
+ {t:'재료에 다가가 칼질!',v:()=>scene(0),p:'<kbd>방향키</kbd>로 움직이고 <kbd>스페이스바</kbd>로 베어요.<br>재료를 <b>손가락으로 눌러도</b> 알아서 달려가 베어요.',
+  vt:()=>'<div class="gpad"><span><i class="gjoy"><b></b></i>왼쪽 조이스틱</span><span><i class="gkn">칼질</i>오른쪽 버튼</span></div>',pt:'왼쪽 <b>조이스틱</b>으로 움직이고 오른쪽 <b>칼질</b> 버튼으로 베어요.<br>재료를 <b>손가락으로 눌러도</b> 알아서 달려가 베어요.'},
+ {t:'소수가 될 때까지 쪼개기',v:()=>'<div class="tv tv-board gfac"><span class="eqn">12</span><span class="eqs">=</span><span class="eqb">2</span><span class="eqs">×</span><span class="eqb">2</span><span class="eqs">×</span><span class="eqb">3</span><em>완성!</em></div>',p:'곱해서 원래 수가 되도록 칸을 채워요. <kbd>+</kbd>를 누르면 칸이 늘어나요.<br>2, 3, 5 같은 <b>소수만 남으면</b> 재료 하나 완성!',pt:'재료를 베면 오른쪽에 <b>숫자판</b>이 나와요. <kbd>+ 칸</kbd>을 누르면 칸이 늘어나요.<br>2, 3, 5 같은 <b>소수만 남으면</b> 재료 하나 완성!'},
+ {t:'번 코인은 상점에서!',v:()=>'<div class="gshop"><span class="gco">🪙</span><u>▶</u><span class="gtab">🛍 상점 · 강화</span><u>▶</u><span class="gup">⏱ 시간 +10초<br>👟 이동 속도 +6%<br>🧑‍🍳 새 캐릭터</span></div>',p:'스테이지 선택 화면 <b>맨 위</b>에 상점이 있어요.<br>실패해도 번 코인은 쌓이니 주방을 강화해서 다시 도전하세요!'}
+];
+function openGuide(done){ gd={i:0,done:done,t:performance.now()}; $('guide').classList.add('show'); drawGuide(); }
+function drawGuide(){
+  const g=GUIDE[gd.i], end=gd.i===GUIDE.length-1;
+  $('gdT').textContent=g.t; $('gdV').innerHTML=TM&&g.vt?g.vt():g.v(); $('gdP').innerHTML=TM&&g.pt||g.p;
+  $('gdDots').innerHTML=GUIDE.map((x,i)=>'<i'+(i===gd.i?' class="on"':'')+'></i>').join('');
+  $('gdPrev').style.visibility=gd.i?'':'hidden'; $('gdSkip').style.display=end?'none':''; $('gdNext').textContent=end?'시작!':'다음 ▶'; $('gdNext').focus({preventScroll:true});
+}
+function closeGuide(){ const f=gd.done; gd=null; try{localStorage.setItem(GK,'1');}catch(e){} $('guide').classList.remove('show'); f(); }
+function guideGo(d){ if(!gd||performance.now()-gd.t<350) return; if(d>0&&gd.i===GUIDE.length-1){closeGuide();return;} gd.i=Math.max(0,gd.i+d); drawGuide(); }
+function afterIntro(){ let seen=false; try{seen=!!localStorage.getItem(GK);}catch(e){} $('title').classList.remove('show'); askCtl(()=>{ if(seen) openStart(selStg); else openGuide(()=>openStart(selStg)); }); }
+
 /* ===== 입력 ===== */
 function wpt(e){
   const r=board.getBoundingClientRect();
@@ -2918,7 +3247,12 @@ board.addEventListener('pointerdown',e=>{
   if(!S.run||e.target.closest('input,button')) return;
   e.preventDefault();
   try{board.setPointerCapture(e.pointerId);}catch(err){}
-  const p=wpt(e), c=pick(p);
+  const p=wpt(e);
+  if(TM&&S.pend){                                 // 터치 모드에서 숫자를 넣는 중: 옆 재료를 잘못 눌러도 취소되지 않고, 가까운 칸이 선택됨
+    let n=null,nd=1e9; S.pend.kids.forEach(k=>{const d=Math.hypot(p.x-k.x,p.y-k.y); if(d<k.r+16&&d<nd){n=k;nd=d;}});
+    if(n) n.inp.focus({preventScroll:true}); return;
+  }
+  const c=pick(p);
   if(c){order(c);return;}
   if(S.pend) return;
   S.down=true; S.go=wallPt(p); S.target=null;
@@ -2932,6 +3266,7 @@ function onKey(e){
   if(!P) return;
   const ks=P.kids, i=ks.map(k=>k.inp).indexOf(e.target), last=i===ks.length-1;
   const go=j=>ks[(j+ks.length)%ks.length].inp.focus({preventScroll:true});
+  if(TM&&(/^\d$/.test(e.key)||e.key==='Backspace'&&e.target.value!=='')){e.preventDefault&&e.preventDefault(); padKey(e.key==='Backspace'?'del':e.key); return;}       // 터치 모드에서도 되는 키는 그대로 쓸 수 있게
   if(e.key==='Enter'){
     e.preventDefault();
     let nx;
@@ -2941,7 +3276,8 @@ function onKey(e){
     if(nx!==undefined) go(nx); else checkPend(true);
   }else if(e.key===' '||e.key==='*'||e.key==='x'||e.key==='×'){
     e.preventDefault();
-    if(last&&e.target.value!==''&&ks.length<MAXK) addKid(); else go(i+1);
+    if(e.target.value==='') return;                // 빈 칸에서는 넘어가지 않음 (칼질하던 스페이스바를 한 번 더 눌러 첫 칸을 비워 두는 실수 방지)
+    if(last&&ks.length<MAXK) addKid(); else go(i+1);
   }else if(e.key==='+'||e.key==='='||e.key==='ArrowUp'){      // 어느 칸에서든 칸 추가 (입력 중인 칸 유지)
     e.preventDefault(); addKid(true);
   }else if(e.key==='-'||e.key==='_'||e.key==='ArrowDown'){    // 마지막 칸 삭제
@@ -2952,20 +3288,26 @@ function onKey(e){
     e.preventDefault(); go(i+1);
   }else if(e.key==='Backspace'&&e.target.value===''&&last&&ks.length>2){
     e.preventDefault(); dropKid();
+  }else if(e.key==='Backspace'&&e.target.value===''&&i>0){     // 빈 칸에서 누르면 앞 칸으로 돌아감 (앞 칸 숫자가 선택되어 한 번 더 누르면 지워짐)
+    e.preventDefault(); go(i-1);
   }
 }
 
-/* ===== 일시정지 (Esc / P / ⏸ 버튼) ===== */
-function setPause(on){
+/* ===== 일시정지 (P / Esc / 멈춤 버튼) · 나가기 버튼 ===== */
+const pendFocus=()=>{const P=S.pend; if(!P) return; const k=P.kids.find(x=>x.inp&&x.inp.value==='')||P.kids[0]; if(k&&k.inp) k.inp.focus({preventScroll:true});};
+function setPause(on,quit){                       // quit: '나가기' 버튼으로 연 확인 창
   if(on){
     if(!S.run||S.pause||S.win||S.fail) return;
-    S.pause=true; S.man=true; S.keys={};
+    S.pause=true; S.man=true; S.keys={}; S.joy=null;
+    $('pzT').textContent=quit?'정말 나갈까요?':'⏸ 일시정지'; $('rstBtn').style.display=$('pzC').style.display=quit?'none':'';
+    $('pzS').innerHTML=quit?'이 스테이지는 처음부터 다시 해야 해요.<br>번 코인은 그대로 쌓여요.':(TM?'계속하기 버튼으로 돌아갈 수 있어요':'P 키나 계속하기 버튼으로 돌아갈 수 있어요');
     $('pauseModal').classList.add('show'); $('resBtn').focus({preventScroll:true});
   }else{
     if(!S.man) return;
     S.man=false; S.pause=false; $('pauseModal').classList.remove('show');
     last=performance.now();
-    const i=document.querySelector('#eq input'); if(S.pend&&i) i.focus();
+    if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
+    pendFocus(); if(S.dump&&S.dump.state==='open') $('dmpIn').focus();       // 숫자를 넣던 칸으로 커서를 되돌림
   }
 }
 function quitRun(){                               // 포기: 번 코인은 적립하고 스테이지 선택 화면으로
@@ -2973,15 +3315,48 @@ function quitRun(){                               // 포기: 번 코인은 적�
   $('pauseModal').classList.remove('show'); $('eq').classList.remove('show'); board.classList.remove('pend'); board.classList.remove('rush');
   say(''); openStart(S.stg);
 }
+$('tools').addEventListener('pointerdown',e=>e.preventDefault());              // 버튼을 눌러도 숫자를 넣던 칸에서 커서가 빠지지 않게
+$('tools').addEventListener('mousedown',e=>e.preventDefault());
 $('pauseBtn').addEventListener('click',()=>{setPause(true);});
+$('exitBtn').addEventListener('click',()=>{setPause(true,true);});
+/* 전체보기: 버튼 또는 Ctrl+Enter */
+const DE=document.documentElement, fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+let fsMine=false;                                 // 우리가 직접 끈 것인지 (Esc 등으로 풀린 것과 구분)
+function fsMsg(){ if(S.run) toast('이 기기에서는 전체보기를 쓸 수 없어요. F11 키를 눌러 보세요','bad'); else document.querySelectorAll('.fsb span').forEach(x=>{x.textContent='F11 키를 눌러 보세요'; setTimeout(fsSync,2500);}); }
+function toggleFs(){
+  const kb=navigator.keyboard;
+  if(fsEl()){ fsMine=true; const f=document.exitFullscreen||document.webkitExitFullscreen; try{const r=f.call(document); if(r&&r.catch) r.catch(()=>{});}catch(e){} return; }
+  const f=DE.requestFullscreen||DE.webkitRequestFullscreen; if(!f){fsMsg();return;}
+  try{
+    const r=f.call(DE);
+    if(r&&r.then) r.then(()=>{ if(kb&&kb.lock) kb.lock(['Escape']).catch(()=>{}); },fsMsg);      // 되는 브라우저에서는 Esc를 게임(멈춤·취소)에서 계속 쓸 수 있게
+  }catch(e){fsMsg();}
+}
+function fsSync(){ const on=!!fsEl(); DE.classList.toggle('fs',on); document.querySelectorAll('.fsb span').forEach(x=>{x.textContent=on?'원래대로':'전체보기';}); }
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{
+  fsSync(); if(!fsEl()){ if(!fsMine&&S.run) setPause(true); fsMine=false; }        // 게임 중 Esc로 전체보기가 풀리면 멈춤
+}));
+document.querySelectorAll('.fsb').forEach(b=>b.addEventListener('click',()=>{toggleFs(); if(!S.pend) b.blur();}));
+window.addEventListener('keydown',e=>{            // 숫자 입력 중이나 만화를 볼 때도 되도록 가장 먼저 처리
+  if(e.key!=='Enter'||!(e.ctrlKey||e.metaKey)) return;
+  e.preventDefault(); e.stopImmediatePropagation(); if(!e.repeat) toggleFs();
+},true);
 $('resBtn').addEventListener('click',()=>setPause(false));
 $('rstBtn').addEventListener('click',()=>{bank(); S.man=false; S.pause=false; $('pauseModal').classList.remove('show'); start(S.stg);});
 $('quitBtn').addEventListener('click',quitRun);
-document.querySelectorAll('.sttabs .tab').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.sttabs .tab').forEach(x=>x.classList.toggle('on',x===b));
-  $('stBox').classList.toggle('shopmode',b.dataset.t==='shop');
-  if(b.dataset.t==='shop') renderShop();
-}));
+function showTab(t){
+  document.querySelectorAll('.sttabs .tab').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
+  $('stBox').classList.toggle('shopmode',t==='shop');
+  if(t==='shop') renderShop();
+  $('stBox').scrollTop=0; fitStart();
+}
+document.querySelectorAll('.sttabs .tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.t)));
+function fitStart(){                              // 스테이지 화면이 기기 화면에 다 들어오도록 크기를 줄임 (스크롤 없이 탭과 시작 버튼이 늘 보이게). 상점은 목록이 길어 스크롤 허용
+  const b=$('stBox'); if(!$('startModal').classList.contains('show')) return;
+  const shop=b.classList.contains('shopmode'), lo=window.innerWidth<700?.75:.5, H=window.innerHeight-20; let z=1;
+  for(;;z-=.03){ b.style.zoom=z; b.style.maxHeight=H/z+'px'; if(shop||z<=lo||b.scrollHeight<=b.clientHeight+1) break; }
+}
+window.addEventListener('resize',fitStart); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{fitStart(); miniBase=null;});
 $('shopList').addEventListener('click',e=>{
   const b=e.target.closest('button[data-act]'); if(!b||b.disabled) return;
   const c=CHARS.find(x=>x.id===b.dataset.id); if(!c) return;
@@ -2996,7 +3371,7 @@ $('upgList').addEventListener('click',e=>{
 });
 const KM={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'u',w:'u',W:'u',ArrowDown:'d',s:'d',S:'d'};
 $('dmpIn').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^0-9]/g,'');});
-$('dmpIn').addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();dumpAttack();} });
+$('dmpIn').addEventListener('keydown',e=>{ if(TM&&(/^\d$/.test(e.key)||e.key==='Backspace')){e.preventDefault();padKey(e.key==='Backspace'?'del':e.key);return;} if(e.key==='Enter'){e.preventDefault();dumpAttack();} });
 $('dmpGo').addEventListener('click',()=>dumpAttack());
 document.addEventListener('keydown',e=>{
   if(S.man){ if(e.key==='Escape'||e.key==='p'||e.key==='P'){e.preventDefault();setPause(false);} return; }
@@ -3007,6 +3382,7 @@ document.addEventListener('keydown',e=>{
     else if(e.key==='r'||e.key==='R'){e.preventDefault();rerollPerks();}
     return;
   }
+  if(S.pend&&(e.key==='p'||e.key==='P'||e.code==='KeyP')){e.preventDefault();setPause(true);return;}      // 숫자를 넣는 중에도 P로 멈춤
   if(e.key==='Escape'){if(S.arm)setArm(false);else if(S.pend)cancelPend();else setPause(true);return;}
   if(!S.run||e.target.tagName==='INPUT'||S.pend) return;
   const k=KM[e.key];
@@ -3028,7 +3404,75 @@ document.addEventListener('keyup',e=>{
   if(k) S.keys[k]=false;
   if(S.run&&e.key===' ') e.preventDefault();
 });
-window.addEventListener('blur',()=>{S.keys={};});
+window.addEventListener('blur',()=>{S.keys={}; S.joy=null;});
+
+/* ===== 터치 조작 모드 (키보드가 고장 난 기기용): 조이스틱 · 칼질 버튼 · 숫자판 ===== */
+const CK='primeKitchenCtl';
+let ctlSet=false, padM='', padT=0;                // ctlSet: 이 기기에서 조작 방법을 고른 적이 있는지, padM: 오른쪽 판의 상태(cut/num/dmp)
+function roInput(i){ i.readOnly=TM; i.setAttribute('inputmode',TM?'none':'numeric'); }       // 기기의 화면 키보드가 올라와 게임을 가리지 않게
+function setCtl(m,save){
+  TM=m==='touch'; if(save){ctlSet=true; try{localStorage.setItem(CK,m);}catch(e){}}
+  DE.classList.toggle('tm',TM); document.querySelectorAll('.ctlsw button').forEach(b=>{const on=b.dataset.c===m; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);});
+  roInput($('dmpIn')); if(S.pend) S.pend.kids.forEach(k=>k.inp&&roInput(k.inp));
+  S.joy=null; padM=''; if(S.run){setHint(); setHud2(); updPad(); if(S.man) $('pzS').textContent=TM?'계속하기 버튼으로 돌아갈 수 있어요':'P 키나 계속하기 버튼으로 돌아갈 수 있어요';}
+  fitStart();
+}
+function askCtl(next){ if(ctlSet){next();return;} $('ctlModal').classList.add('show'); askCtl.next=next; $('ctlModal').querySelector('[data-c=key]').focus({preventScroll:true}); }
+$('ctlModal').addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; setCtl(b.dataset.c,true); $('ctlModal').classList.remove('show'); askCtl.next();});
+document.querySelectorAll('.ctlsw').forEach(w=>w.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) setCtl(b.dataset.c,true);}));
+
+const padIn=()=>{                                 // 숫자판이 채울 칸
+  if(S.dump&&S.dump.state==='open') return $('dmpIn');
+  const P=S.pend; if(!P) return null; const a=document.activeElement, k=P.kids.find(x=>x.inp===a)||P.kids.find(x=>x.inp.classList.contains('cur'))||P.kids.find(x=>x.inp.value==='')||P.kids[0]; return k.inp;
+};
+function updPad(){                                // 매 프레임 불리지만 바뀐 것만 고침
+  if(!TM) return;
+  const m=S.pend?'num':S.dump&&S.dump.state==='open'&&!S.win?'dmp':'cut';
+  if(m!==padM){ padM=m; padT=performance.now(); $('pad').className='side '+m; }
+  if(m==='cut') return;
+  let t='공격!'; if(m==='num'){const i=padIn(); t=i&&i.value!==''&&S.pend.kids.some(k=>k.inp!==i&&k.inp.value==='')?'다음 칸':'확인';}
+  setT($('padOk'),t);
+  const ad=m==='num'&&$('plusBtn').classList.contains('hot'), b=$('padNum').querySelector('[data-k=add]'); if(b._h!==ad){b._h=ad;b.classList.toggle('hot',ad);}
+}
+function padKey(k){
+  if(!S.run||S.pause) return;
+  const i=padIn(); if(!i) return;
+  const dm=i.id==='dmpIn', fake=key=>onKey({key:key,target:i,preventDefault(){}});
+  if(k==='esc'){cancelPend();return;}
+  if(k==='add'){addKid(true);return;} if(k==='sub'){dropKid(true);return;}
+  if(k==='ok'){ if(dm) dumpAttack(); else fake('Enter'); return; }
+  if(k==='del'){ if(i.value===''){ if(!dm) fake('Backspace'); return; } i.value=i.value.slice(0,-1); }
+  else{ if(i.value===''&&k==='0') return; const nv=i._new?k:i.value+k; if(nv.length>3) return; i.value=nv; }
+  i._new=false; i.dispatchEvent(new Event('input'));
+}
+$('pad').addEventListener('pointerdown',e=>{
+  e.preventDefault(); const b=e.target.closest('button'); if(!b) return;
+  b.classList.add('dn'); setTimeout(()=>b.classList.remove('dn'),130);
+  if(performance.now()-padT<260) return;          // 칼질을 연타하다가 막 나온 숫자판이 눌리지 않게
+  if(b.id==='knife'){ if(S.run&&!S.pause) swingKey(); } else padKey(b.dataset.k);
+});
+$('pad').addEventListener('mousedown',e=>e.preventDefault());                     // 숫자를 넣던 칸에서 커서가 빠지지 않게
+$('pad').addEventListener('click',e=>{ if(e.detail===0){const b=e.target.closest('button'); if(b&&b.id==='knife') swingKey(); else if(b) padKey(b.dataset.k);} });       // 보조 기술로 누른 경우
+const joy=$('joy'), joyK=$('joyK'); let joyId=null;
+function joyMove(e){
+  const r=joy.getBoundingClientRect(), R=r.width/2; let x=(e.clientX-r.left-R)/R, y=(e.clientY-r.top-r.height/2)/R; const d=Math.hypot(x,y);
+  if(d>1){x/=d;y/=d;} joyK.style.transform='translate('+(x*R*.6).toFixed(1)+'px,'+(y*R*.6).toFixed(1)+'px)';
+  S.joy=d>.16&&S.run&&!S.pause?{x:x,y:y}:null;
+}
+const joyEnd=e=>{ if(e.pointerId!==joyId) return; joyId=null; S.joy=null; joyK.style.transform=''; joy.classList.remove('dn'); };
+joy.addEventListener('pointerdown',e=>{ e.preventDefault(); if(joyId!==null) return; joyId=e.pointerId; try{joy.setPointerCapture(joyId);}catch(x){} joy.classList.add('dn'); joyMove(e); });
+joy.addEventListener('mousedown',e=>e.preventDefault());
+joy.addEventListener('pointermove',e=>{ if(e.pointerId===joyId) joyMove(e); });
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>joy.addEventListener(t,joyEnd));
+['pad','joy','board'].forEach(i=>$(i).addEventListener('contextmenu',e=>e.preventDefault()));       // 길게 누를 때 메뉴가 뜨지 않게
+document.addEventListener('pointerdown',e=>{      // 조이스틱을 잡은 채 다른 손가락으로 누른 버튼: 브라우저가 click을 만들지 않으므로 대신 눌러 줌
+  if(e.pointerType!=='touch'||e.isPrimary) return;
+  const b=e.target.closest('button'); if(!b||b.closest('#pad')) return;
+  let done=false; const id=e.pointerId, ck=()=>{done=true;}; b.addEventListener('click',ck);
+  const up=u=>{ if(u.pointerId!==id) return; document.removeEventListener('pointerup',up,true); document.removeEventListener('pointercancel',up,true);
+    setTimeout(()=>{b.removeEventListener('click',ck); if(u.type==='pointerup'&&!done&&b.isConnected&&!b.disabled) b.click();},70); };
+  document.addEventListener('pointerup',up,true); document.addEventListener('pointercancel',up,true);
+},true);
 $('items').addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(!b) return;
@@ -3050,10 +3494,19 @@ $('recGo').addEventListener('click',()=>{ $('rec').classList.remove('show'); ope
 $('recG').addEventListener('click',e=>{const b=e.target.closest('button'); if(b) recPick(+b.dataset.v);});
 window.addEventListener('pagehide',recSave);
 $('selBtn').addEventListener('click',()=>openStart(S.stg));
+$('endShop').addEventListener('click',()=>{openStart(S.stg); showTab('shop');});
 $('stSel').addEventListener('click',e=>{const b=e.target.closest('.ss'); if(b&&!b.disabled){selStg=+b.dataset.s; renderStart();}});
 $('tic').innerHTML=ICO.clock; buildRooms(); mountSprites($('chefIn')); updChef(); buildTutorial();
 setupStage(selStg); renderStart(); buildShop(); setHint();
-$('tiGo').addEventListener('click',()=>openComic(COMIC_INTRO,'출근하기!',()=>{ $('title').classList.remove('show'); openStart(selStg); }));
+$('tiGo').addEventListener('click',()=>openComic(COMIC_INTRO,'출근하기!',afterIntro));
+$('gdNext').addEventListener('click',()=>guideGo(1)); $('gdPrev').addEventListener('click',()=>guideGo(-1)); $('gdSkip').addEventListener('click',closeGuide);
+$('howBtn').addEventListener('click',()=>{$('startModal').classList.remove('show'); openGuide(()=>openStart(selStg));});
+window.addEventListener('keydown',e=>{            // 안내가 열려 있는 동안
+  if(!gd) return;
+  const btn=document.activeElement&&document.activeElement.closest('#gdPrev,#gdSkip'), d={ArrowRight:1,ArrowLeft:-1}[e.key]||((e.key===' '||e.key==='Enter')&&!btn?1:0);
+  if(e.key!=='Tab') e.stopPropagation();
+  if(d){ e.preventDefault(); if(!e.repeat) guideGo(d); }
+},true);
 $('cmPage').addEventListener('click',()=>comicGo(1));
 $('cmNext').addEventListener('click',()=>comicGo(1));
 $('cmPrev').addEventListener('click',()=>comicGo(-1));
